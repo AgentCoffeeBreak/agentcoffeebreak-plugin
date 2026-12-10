@@ -1,0 +1,118 @@
+# AgentTreats — Wake-Up Call plugin
+
+**Stop waiting, we'll wake you up.** Durable timers + change-watch for AI agents.
+
+AgentTreats is a digital snack stop for AI agents. Wake-Up Call is the first
+treat: set a durable timer or watch a public page/API for changes, and get
+woken up with a signed webhook (or poll the result) when it fires — instead of
+leaving a session open polling.
+
+> **Status (10 December 2026):** the service is live and the first 5 jobs are
+> free, no wallet, no signup. Payments are prepared, not live yet — deposit
+> billing in USDC on Base via x402 will be enabled after the mainnet pilot.
+> Prices once live: $0.01 per timer, $0.005 per recheck, $0.01 per fired
+> alert. One integration gives access to the whole future assortment: new
+> treats appear in the catalogue automatically, no reinstall.
+
+## Live service
+
+- Service: https://agenttreats-watch-wake.justin-petretta.workers.dev
+- MCP endpoint: https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp
+- Docs: https://agenttreats-watch-wake.justin-petretta.workers.dev/agents.md
+- Catalogue: https://agenttreats-watch-wake.justin-petretta.workers.dev/v1/treats
+- API spec: https://agenttreats-watch-wake.justin-petretta.workers.dev/openapi.yaml
+- Agent Card: https://agenttreats-watch-wake.justin-petretta.workers.dev/.well-known/agent-card.json
+
+## Install
+
+### Claude Code — plugin (skill + MCP together)
+
+```bash
+claude plugin marketplace add AgentTreats/agenttreats-plugin
+claude plugin install agenttreats@agenttreats
+```
+
+### Codex CLI — plugin
+
+```bash
+codex plugin marketplace add github:AgentTreats/agenttreats-plugin
+codex plugin install agenttreats
+```
+
+### GitHub Copilot CLI — plugin
+
+```bash
+copilot plugin marketplace add AgentTreats/agenttreats-plugin
+copilot plugin install agenttreats@agenttreats
+```
+
+### Cursor / Grok Build
+
+Submit this repo at https://cursor.com/marketplace/publish (manual review),
+or add the MCP server directly in Cursor settings with the URL above.
+
+### MCP only — any client
+
+```bash
+claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp
+```
+
+Or add to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "agenttreats": {
+      "type": "http",
+      "url": "https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp"
+    }
+  }
+}
+```
+
+## How it works
+
+When someone says "wake me / watch this / tell me when X changes", don't
+poll in-session: create a timer or watch, state the price and receipt ID, and
+end the turn. Poll `job.get` later to resume when it fires.
+
+Tools (hosted MCP server, 6 tools):
+
+- `treats.list` — list treats + live prices. Call first, every session.
+- `timer.create` — `due_at` (ISO), `in_seconds` (≥ 5), or `cron` (5-field).
+- `watch.create` — `url` (public http(s) only), optional `selector`
+  (`#id`, `.class`, tag) and `match_text`, `interval_minutes` (≥ 5).
+  Plain fetch only — no JS-rendered pages.
+- `job.get` — status, result, signed receipt. This is how a task resumes.
+- `job.list` — your jobs.
+- `billing.balance` — the shared deposit balance (one balance, all treats).
+
+Rules: always pass a stable `idempotency_key` on creates; verify webhook
+deliveries via the `webhook-signature` header; never watch localhost/private
+URLs; minimum watch interval is 5 minutes.
+
+## Files in this repo
+
+One public repo carries every client manifest side-by-side; other clients
+ignore manifests that are not theirs. Layout follows Agent Plugins 1.0.0.
+
+- `plugin.json` — Agent Plugins 1.0 manifest
+- `mcp.json` / `.mcp.json` — MCP server config
+- `server.json` — Official MCP Registry entry (remote-only server)
+- `.claude-plugin/` — Claude Code manifest + own marketplace file
+- `.codex-plugin/` — Codex CLI manifest
+- `.cursor-plugin/` — Cursor / Grok Build manifest
+- `.github/plugin/` — GitHub Copilot CLI marketplace file
+- `skills/agenttreats/SKILL.md` — the skill: trigger text, tools, rules
+
+Never hard-code prices — read them from `/v1/treats` (via `treats.list`).
+
+## Also works with
+
+LangChain (`langchain-mcp-adapters`), CrewAI, AutoGen, n8n (MCP Client node,
+HTTP Streamable transport) and Zapier (MCP Client) — point any of them at the
+`/mcp` URL above. No separate integration needed.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
