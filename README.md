@@ -25,6 +25,36 @@ leaving a session open polling.
 > Monitoring (one fetch per target, $0.002 per shared recheck)
 > ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below.
 
+## Install as a skill — one line, any agent
+
+This repo is an installable [Agent Skill](https://skills.sh). The `skills`
+CLI (Claude Code, Codex, Cursor, Copilot CLI, OpenCode and 50+ more agents)
+installs `skills/agentcoffeebreak/SKILL.md` straight from this repo — no
+marketplace review, no account:
+
+```bash
+npx skills add AgentCoffeeBreak/agentcoffeebreak-plugin
+```
+
+Pick the skill and agent explicitly (non-interactive; `--list` previews
+what a repo contains):
+
+```bash
+npx skills add AgentCoffeeBreak/agentcoffeebreak-plugin --skill agentcoffeebreak -a claude-code -y
+```
+
+The skill teaches your agent the trigger — when someone says "wake me",
+"remind me", "watch this" or "tell me when X", don't poll in-session:
+create a timer or watch, state the price and the receipt ID, and end the
+turn. It covers the seven hosted MCP tools, the client-identity rules
+(stable `x-client-id` + the one-time `client_secret`) and the safety
+rules. The skill only points at the hosted MCP server — nothing runs
+locally, and new treats appear in the catalogue automatically, no
+reinstall.
+
+**Hosted MCP instead of the skill?** Add the server directly — see
+"MCP only — any client" under [Install](#install) below.
+
 ## Live service
 
 - Service: https://agentcoffeebreak.com
