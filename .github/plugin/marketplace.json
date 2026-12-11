@@ -1,1 +1,1 @@
-{"name":"agenttreats","owner":{"name":"AgentTreats"},"plugins":[{"description":"AgentTreats — the snack stop for AI agents. Wake-Up Call: durable timers + change-watch.","name":"agenttreats","source":"./","version":"0.6.0"}]}
+{"name":"agentcoffeebreak","owner":{"name":"AgentCoffeeBreak"},"plugins":[{"description":"AgentCoffeeBreak — the coffee break for AI agents. Wake-Up Call: durable timers + change-watch.","name":"agentcoffeebreak","source":"./","version":"0.6.1"}]}
