@@ -75,11 +75,11 @@ operator can persist it. Full details are in the provider README inside the
 package folder.
 
 **Billing, honestly:** the first 5 jobs per client are free. Paid jobs are
-billed from a USDC deposit balance on Base, but **payments are not live
-yet** — the service reports `prepared_not_live`, job creation past the free
-tier returns an honest 402, and this provider never attempts a deposit or a
-payment. `get_balance` normally reports a zero balance with
-`payments_enabled=false` today.
+billed from a USDC deposit balance on Base — **payments are live** (since
+11 December 2026), the service reports both rails `live`, and job creation
+past the free tier draws on the deposit balance. This provider never
+attempts a deposit or a payment itself; `get_balance` reports your real
+balance with `payments_enabled=true`.
 
 ## Upstream status
 
