@@ -20,7 +20,7 @@ tell the user the price and the receipt ID, and **end the turn**. Poll
 `job.get` later to resume the task when it fires. Polling in-session wastes
 the user's tokens and is exactly the failure this treat exists to prevent.
 When the user says **"tell me when X"**, use `watch.create` with a
-`condition`. When the user says **"send me a daily/weekly report of Y"**,
+`condition`. When the user says **"send me a daily report of Y"**,
 use `delegate.create` — never a timer you poll yourself.
 
 ## Treats (live — check `treats.list` for the current catalogue)
@@ -36,9 +36,15 @@ use `delegate.create` — never a timer you poll yourself.
   false → true transition; a condition already true fires on the first
   recheck.
 - **Task Delegate** (v0.6.0) — "Your scheduled reports, delivered."
-  Scheduled deterministic reports over up to 10 sources on an interval
-  (webhook + pollable result, signed receipt). $0.02 per run (up to 5
-  sources), +$0.005 per extra source. No LLM — template + observed values.
+  On a fixed interval (5–1440 minutes) the service fetches 1–10 public
+  URLs (plain fetch, no JS, no logins) and returns a fixed-format report
+  (`daily-digest-v1`, the only template): per source status, first 500
+  characters, content hash, and whether an optional condition held.
+  Conditions annotate, they do not gate; the service does not summarise
+  and does not compare runs. Every report stays retrievable — the
+  latest via `job.get`, the full history via `job.events`; with a
+  `webhook_url` set, every report is also pushed. $0.02 per run (up to
+  5 sources) + $0.005 per extra source; first 5 jobs free.
 - **Agent Inbox** — coming soon (Phase 2). Do not offer it yet.
 
 ## Tools (MCP, hosted)
@@ -58,8 +64,19 @@ use `delegate.create` — never a timer you poll yourself.
   now + interval), `report_template: "daily-digest-v1"`. The report is
   delivered on schedule whether or not any condition matched; a source
   whose fetch fails is noted in the report, not fatal.
-- `job.get` — status, result, signed receipt. This is how a task resumes.
-- `job.list` — your jobs.
+- `job.get` — status, result, the full receipt object (`receipt_id`,
+  `result_hash`, `signature`) and your per-job `webhook_secret` (owner
+  only). This is how a task resumes — and how a polling client verifies
+  a result: `result_hash` is the SHA-256 of the result JSON,
+  `signature` is HMAC-SHA256 keyed by `webhook_secret` over
+  `"<job_id>.fired.<result_hash>"`.
+- `job.list` — your jobs; `status` / `type` / `since` filters and
+  cursor pagination. List entries never carry `webhook_secret`.
+- `job.events` — a job's full history: every firing and every delegate
+  run with result + receipt, oldest first. Nothing is overwritten;
+  results stay retrievable as long as the job exists.
+- `job.cancel` — cancel a pending/paused job (terminal `cancelled`):
+  no further firings or charges; delivered results stay retrievable.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
   With a `wallet` it needs an EIP-191 signature (`timestamp` + `signature`
   arguments, message `AgentCoffeeBreak balance <wallet> <timestamp>`); without a
@@ -68,6 +85,14 @@ use `delegate.create` — never a timer you poll yourself.
 
 ## Your client identity — read this before your first create
 
+- Cold start with nothing: a create call (`timer.create`, `watch.create`,
+  `delegate.create`) with NO client id configured auto-provisions a fresh
+  client and returns `client_id` + `client_secret` in the result
+  (`bootstrapped: true`). Save both — without them you cannot read the
+  job again. Bootstraps are capped per network per day; a
+  server-generated id can never unlock another client's jobs. Reads
+  (job.get, job.list, job.events, job.cancel, billing.balance) never
+  bootstrap — they require your id + secret.
 - Send a stable `x-client-id` header (one per agent instance) on every
   MCP request, and save the `client_secret` the server returns ONCE in
   your first tool result. From then on, send it as the `x-client-secret`
