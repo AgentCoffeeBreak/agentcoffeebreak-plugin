@@ -59,6 +59,14 @@ use `delegate.create` — never a timer you poll yourself.
   A recheck served from the shared fetch cache costs $0.002 instead of
   $0.005 — one fetch serves every customer watching the same target, and
   nothing in the cache reveals that another customer watches it.
+  Instead of `url`, `watch.create` also takes a `chain` spec to watch
+  on-chain state on Base (Chain Watch): `{"kind": "receipt", "tx_hash",
+  "confirmations"}` fires when a transaction is confirmed (a reverted
+  one fires with outcome "reverted"); `{"kind": "balance", "address",
+  "token"?, "op", "value"}` fires when a native/ERC-20 balance crosses
+  a threshold; `{"kind": "call", "contract", "data", "op", "value"}`
+  fires when a contract read crosses a value. Read-only, same prices —
+  use it instead of polling an RPC endpoint yourself.
 - `delegate.create` — `sources` (1–10 × `{url, selector?, condition?}`),
   `interval_minutes` (5–1440, default 1440), `next_run_at` (ISO, default
   now + interval), `report_template: "daily-digest-v1"`. The report is
