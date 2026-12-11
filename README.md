@@ -54,7 +54,7 @@ or add the MCP server directly in Cursor settings with the URL above.
 ### MCP only — any client
 
 ```bash
-claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp
+claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp --header "x-client-id: <your-stable-agent-id>"
 ```
 
 Or add to your MCP config:
@@ -64,11 +64,20 @@ Or add to your MCP config:
   "mcpServers": {
     "agenttreats": {
       "type": "http",
-      "url": "https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp"
+      "url": "https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp",
+      "headers": {
+        "x-client-id": "<your-stable-agent-id>"
+      }
     }
   }
 }
 ```
+
+> **Your client id:** every call that creates or reads a job needs a stable
+> `x-client-id` header (one per agent instance). Jobs are owned by the client
+> id that created them — only that id can read them back. The id is
+> self-chosen, not a signup: any stable string works. Without it, creates and
+> reads are rejected. (Since v0.4.0.)
 
 ## How it works
 
