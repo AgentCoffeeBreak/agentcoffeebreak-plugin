@@ -43,10 +43,10 @@ class AgentCoffeeBreakActionProvider(ActionProvider[WalletProvider]):
     result so the operator can persist it.
 
     Billing: the first 5 jobs per client are free. Paid jobs are billed from
-    a USDC deposit balance on Base, but payments are NOT live yet
-    (the service reports `prepared_not_live`): once the free tier is used up,
-    job creation returns an honest 402 until deposits open. This provider
-    never attempts a deposit or a payment.
+    a USDC deposit balance on Base — payments are live (the service reports
+    both rails `live`): once the free tier is used up, job creation draws on
+    the deposit balance (402 if it is insufficient). This provider never
+    attempts a deposit or a payment itself.
     """
 
     def __init__(
@@ -127,10 +127,10 @@ class AgentCoffeeBreakActionProvider(ActionProvider[WalletProvider]):
         elif status == 402:
             error["hint"] = (
                 "The free tier (5 free jobs per client) is used up. Paid jobs "
-                "need a USDC deposit balance, but AgentCoffeeBreak payments "
-                "are not live yet (prepared_not_live) - deposits cannot be "
-                "made today. See GET /v1/trust on the service for the current "
-                "payment status."
+                "need a USDC deposit balance - AgentCoffeeBreak payments are "
+                "live, so top up via POST /v1/billing/deposit on the service "
+                "(USDC on Base, minimum $2.50). See GET /v1/trust on the "
+                "service for the current payment status."
             )
         return json.dumps(error)
 
@@ -168,7 +168,7 @@ Inputs: none.
 
 Use this first to see live prices (never assume them). The catalogue currently includes
 Wake-Up Call (durable timers + change-watch) and Task Delegate (scheduled reports).
-The first 5 jobs per client are free; paid billing is prepared but not live yet.""",
+The first 5 jobs per client are free; paid billing is live (USDC on Base).""",
         schema=ListTreatsSchema,
     )
     def list_treats(self, args: dict[str, Any]) -> str:
@@ -315,8 +315,7 @@ Inputs: none - the wallet address comes from your wallet provider, which signs t
 balance proof (EIP-191) the service requires.
 
 Note: balances only become non-zero after a deposit. AgentCoffeeBreak payments are
-prepared but NOT live yet, so today this normally reports a zero balance and
-payments_enabled=false. Never claim a deposit happened based on this action.""",
+live (payments_enabled=true). Never claim a deposit happened based on this action.""",
         schema=GetBalanceSchema,
     )
     def get_balance(self, wallet_provider: WalletProvider, args: dict[str, Any]) -> str:
