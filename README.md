@@ -1,13 +1,13 @@
-# AgentTreats — Wake-Up Call plugin
+# AgentCoffeeBreak — Wake-Up Call plugin
 
 **Stop waiting, we'll wake you up.** Durable timers + change-watch for AI agents.
 
-AgentTreats is a digital snack stop for AI agents. Wake-Up Call is the first
+AgentCoffeeBreak is a digital coffee break for AI agents. Wake-Up Call is the first
 treat: set a durable timer or watch a public page/API for changes, and get
 woken up with a signed webhook (or poll the result) when it fires — instead of
 leaving a session open polling.
 
-> **Status (11 December 2026, v0.6.0):** the service is live and the first 5 jobs are
+> **Status (11 December 2026, v0.6.1):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are prepared, not live yet — deposit
 > billing in USDC on Base via x402 will be enabled after the mainnet pilot.
 > Prices once live: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
@@ -23,38 +23,39 @@ leaving a session open polling.
 > Condition Watch ("tell me when X" — fire only when a condition becomes
 > true), Task Delegate (scheduled deterministic reports), and Shared
 > Monitoring (one fetch per target, $0.002 per shared recheck)
-> — see "Your client identity" below.
+> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below.
 
 ## Live service
 
-- Service: https://agenttreats-watch-wake.justin-petretta.workers.dev
-- MCP endpoint: https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp
-- Docs: https://agenttreats-watch-wake.justin-petretta.workers.dev/agents.md
-- Catalogue: https://agenttreats-watch-wake.justin-petretta.workers.dev/v1/treats
-- API spec: https://agenttreats-watch-wake.justin-petretta.workers.dev/openapi.yaml
-- Agent Card: https://agenttreats-watch-wake.justin-petretta.workers.dev/.well-known/agent-card.json
+- Service: https://agentcoffeebreak.com
+- MCP endpoint: https://agentcoffeebreak.com/mcp
+- Docs: https://agentcoffeebreak.com/agents.md
+- Catalogue: https://agentcoffeebreak.com/v1/treats
+- API spec: https://agentcoffeebreak.com/openapi.yaml
+- Agent Card: https://agentcoffeebreak.com/.well-known/agent-card.json
+- Legacy address (still works): https://agenttreats-watch-wake.justin-petretta.workers.dev
 
 ## Install
 
 ### Claude Code — plugin (skill + MCP together)
 
 ```bash
-claude plugin marketplace add AgentTreats/agenttreats-plugin
-claude plugin install agenttreats@agenttreats
+claude plugin marketplace add AgentCoffeeBreak/agentcoffeebreak-plugin
+claude plugin install agentcoffeebreak@agentcoffeebreak
 ```
 
 ### Codex CLI — plugin
 
 ```bash
-codex plugin marketplace add github:AgentTreats/agenttreats-plugin
-codex plugin install agenttreats
+codex plugin marketplace add github:AgentCoffeeBreak/agentcoffeebreak-plugin
+codex plugin install agentcoffeebreak
 ```
 
 ### GitHub Copilot CLI — plugin
 
 ```bash
-copilot plugin marketplace add AgentTreats/agenttreats-plugin
-copilot plugin install agenttreats@agenttreats
+copilot plugin marketplace add AgentCoffeeBreak/agentcoffeebreak-plugin
+copilot plugin install agentcoffeebreak@agentcoffeebreak
 ```
 
 ### Cursor / Grok Build
@@ -65,7 +66,7 @@ or add the MCP server directly in Cursor settings with the URL above.
 ### MCP only — any client
 
 ```bash
-claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp --header "x-client-id: <your-stable-agent-id>"
+claude mcp add --transport http agentcoffeebreak https://agentcoffeebreak.com/mcp --header "x-client-id: <your-stable-agent-id>"
 ```
 
 Or add to your MCP config:
@@ -73,9 +74,9 @@ Or add to your MCP config:
 ```json
 {
   "mcpServers": {
-    "agenttreats": {
+    "agentcoffeebreak": {
       "type": "http",
-      "url": "https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp",
+      "url": "https://agentcoffeebreak.com/mcp",
       "headers": {
         "x-client-id": "<your-stable-agent-id>"
       }
@@ -97,7 +98,7 @@ Or add to your MCP config:
 > `x-client-secret` header on every later call:**
 >
 > ```bash
-> claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp --header "x-client-id: <your-stable-agent-id>" --header "x-client-secret: <your-secret>"
+> claude mcp add --transport http agentcoffeebreak https://agentcoffeebreak.com/mcp --header "x-client-id: <your-stable-agent-id>" --header "x-client-secret: <your-secret>"
 > ```
 >
 > Without the matching secret a call for your client id reads 401 — knowing
@@ -148,7 +149,7 @@ ignore manifests that are not theirs. Layout follows Agent Plugins 1.0.0.
 - `.codex-plugin/` — Codex CLI manifest
 - `.cursor-plugin/` — Cursor / Grok Build manifest
 - `.github/plugin/` — GitHub Copilot CLI marketplace file
-- `skills/agenttreats/SKILL.md` — the skill: trigger text, tools, rules
+- `skills/agentcoffeebreak/SKILL.md` — the skill: trigger text, tools, rules
 
 Never hard-code prices — read them from `/v1/treats` (via `treats.list`).
 
