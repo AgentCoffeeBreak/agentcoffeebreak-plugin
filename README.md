@@ -7,12 +7,15 @@ treat: set a durable timer or watch a public page/API for changes, and get
 woken up with a signed webhook (or poll the result) when it fires — instead of
 leaving a session open polling.
 
-> **Status (10 December 2026):** the service is live and the first 5 jobs are
+> **Status (11 December 2026, v0.5.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are prepared, not live yet — deposit
 > billing in USDC on Base via x402 will be enabled after the mainnet pilot.
 > Prices once live: $0.01 per timer, $0.005 per recheck, $0.01 per fired
 > alert. One integration gives access to the whole future assortment: new
-> treats appear in the catalogue automatically, no reinstall.
+> treats appear in the catalogue automatically, no reinstall. v0.5.0 adds
+> per-client secrets (a client id alone no longer proves ownership), signed
+> wallet balance queries, quote-bound deposits, and data deletion — see
+> "Your client identity" below.
 
 ## Live service
 
@@ -73,11 +76,27 @@ Or add to your MCP config:
 }
 ```
 
-> **Your client id:** every call that creates or reads a job needs a stable
+> **Your client identity (v0.5.0):** every call that creates or reads a job needs a stable
 > `x-client-id` header (one per agent instance). Jobs are owned by the client
 > id that created them — only that id can read them back. The id is
 > self-chosen, not a signup: any stable string works. Without it, creates and
 > reads are rejected. (Since v0.4.0.)
+>
+> **Plus a secret, since v0.5.0:** the server issues a per-client secret on
+> your FIRST call and returns it once as `client_secret` in the response
+> (in the tool result for MCP, top-level for REST — also on error responses,
+> so a failing first call still hands it over). **Save it and add it as an
+> `x-client-secret` header on every later call:**
+>
+> ```bash
+> claude mcp add --transport http agenttreats https://agenttreats-watch-wake.justin-petretta.workers.dev/mcp --header "x-client-id: <your-stable-agent-id>" --header "x-client-secret: <your-secret>"
+> ```
+>
+> Without the matching secret a call for your client id reads 401 — knowing
+> a client id alone is NOT enough to read or change its jobs. If you lose
+> the secret, use a new client id (there is no recovery, by design). The
+> secret is stored server-side only as a SHA-256 hash. Delete your data
+> (`POST /v1/data/delete` with id + secret) and the secret dies with it.
 
 ## How it works
 
@@ -95,6 +114,8 @@ Tools (hosted MCP server, 6 tools):
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
+  With a `wallet` it needs an EIP-191 signature (`timestamp` + `signature`
+  arguments); without a wallet it returns your free-tier balance.
 
 Rules: always pass a stable `idempotency_key` on creates; verify webhook
 deliveries via the `webhook-signature` header; never watch localhost/private
