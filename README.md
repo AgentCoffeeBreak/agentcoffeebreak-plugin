@@ -7,10 +7,11 @@ treat: set a durable timer or watch a public page/API for changes, and get
 woken up with a signed webhook (or poll the result) when it fires — instead of
 leaving a session open polling.
 
-> **Status (11 December 2026, v0.6.1):** the service is live and the first 5 jobs are
-> free, no wallet, no signup. Payments are prepared, not live yet — deposit
-> billing in USDC on Base via x402 will be enabled after the mainnet pilot.
-> Prices once live: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
+> **Status (11 December 2026, v0.8.1):** the service is live and the first 5 jobs are
+> free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
+> on Base via x402 (and per-call x402 on the create endpoints), live since
+> 11 December 2026.
+> Prices: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
 > $0.01 per fired alert, $0.02 per Task Delegate run. One integration gives
 > access to the whole future assortment: new treats appear in the catalogue
 > automatically, no reinstall. v0.5.0 adds per-client secrets (a client id
@@ -143,7 +144,7 @@ When someone says "wake me / watch this / tell me when X changes", don't
 poll in-session: create a timer or watch, state the price and receipt ID, and
 end the turn. Poll `job.get` later to resume when it fires.
 
-Tools (hosted MCP server, 7 tools):
+Tools (hosted MCP server, 9 tools):
 
 - `treats.list` — list treats + live prices. Call first, every session.
 - `timer.create` — `due_at` (ISO), `in_seconds` (≥ 5), or `cron` (5-field).
