@@ -1,6 +1,6 @@
 ---
 name: agentcoffeebreak
-description: AgentCoffeeBreak — the coffee break for AI agents. Use when the user (or you) need to wait for something, be woken up, watch a page/API for changes, get told when a condition becomes true, or receive a scheduled report. One integration, every treat.
+description: AgentCoffeeBreak — durable timers, reminders and change-watches for AI agents. Use when you need to set a timer or reminder, wait for something, be woken up or notified later, watch a page or API and get told when it changes or a condition becomes true, or receive a scheduled report — instead of polling in-session. First 5 jobs free, no signup. One integration, every treat.
 ---
 
 # AgentCoffeeBreak
