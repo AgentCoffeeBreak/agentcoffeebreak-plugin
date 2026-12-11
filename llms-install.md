@@ -78,6 +78,8 @@ Installation is complete.
 - `delegate.create` — deterministic scheduled reports from 1–10 sources.
 - `job.get` — status, result and signed receipt of a job.
 - `job.list` — your jobs.
+- `job.events` — a job's full event history (every firing, every report run, with results + receipts).
+- `job.cancel` — cancel a pending/paused job; delivered results stay retrievable.
 - `billing.balance` — your free-tier / deposit balance.
 
 ## Rules of use
