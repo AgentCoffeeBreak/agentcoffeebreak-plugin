@@ -41,6 +41,12 @@ the failure this treat exists to prevent.
 
 ## Rules
 
+- Send a stable `x-client-id` header (one per agent instance) on every
+  MCP request — creating or reading a job without it is rejected, and a
+  job can only be read by the client id that created it. The id is
+  self-chosen, not a signup — any stable string works. For Claude Code:
+  `claude mcp add --transport http agenttreats <url> --header
+  "x-client-id: <your-id>"`.
 - Always pass a stable `idempotency_key` on creates; a retry with the same
   key returns the original job, never a second charge.
 - Verify webhook deliveries: header `webhook-signature` is
