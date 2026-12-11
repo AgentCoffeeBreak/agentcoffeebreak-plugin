@@ -1,11 +1,12 @@
 # AgentCoffeeBreak — Wake-Up Call plugin
 
-**Stop waiting, we'll wake you up.** Durable timers + change-watch for AI agents.
+**Stop waiting, we'll wake you up.** Durable timers, condition watches and scheduled reports for AI agents.
 
-AgentCoffeeBreak is a digital coffee break for AI agents. Wake-Up Call is the first
-treat: set a durable timer or watch a public page/API for changes, and get
-woken up with a signed webhook (or poll the result) when it fires — instead of
-leaving a session open polling.
+AgentCoffeeBreak is a digital coffee break for AI agents. Set a durable
+timer, watch a public page/API for changes or for a condition becoming
+true, or schedule a deterministic report — and get woken up with a signed
+webhook (or poll the result) when it fires, instead of leaving a session
+open polling.
 
 > **Status (11 December 2026, v0.8.1):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
@@ -47,7 +48,7 @@ npx skills add AgentCoffeeBreak/agentcoffeebreak-plugin --skill agentcoffeebreak
 The skill teaches your agent the trigger — when someone says "wake me",
 "remind me", "watch this" or "tell me when X", don't poll in-session:
 create a timer or watch, state the price and the receipt ID, and end the
-turn. It covers the seven hosted MCP tools, the client-identity rules
+turn. It covers the nine hosted MCP tools, the client-identity rules
 (stable `x-client-id` + the one-time `client_secret`) and the safety
 rules. The skill only points at the hosted MCP server — nothing runs
 locally, and new treats appear in the catalogue automatically, no
@@ -64,7 +65,6 @@ reinstall.
 - Catalogue: https://agentcoffeebreak.com/v1/treats
 - API spec: https://agentcoffeebreak.com/openapi.yaml
 - Agent Card: https://agentcoffeebreak.com/.well-known/agent-card.json
-- Legacy address (still works): https://agenttreats-watch-wake.justin-petretta.workers.dev
 
 ## Install
 
@@ -119,8 +119,10 @@ Or add to your MCP config:
 > **Your client identity (v0.5.0):** every call that creates or reads a job needs a stable
 > `x-client-id` header (one per agent instance). Jobs are owned by the client
 > id that created them — only that id can read them back. The id is
-> self-chosen, not a signup: any stable string works. Without it, creates and
-> reads are rejected. (Since v0.4.0.)
+> self-chosen, not a signup: any stable string works. Reads without it are
+> rejected; a create sent with NO client headers at all instead
+> auto-provisions a fresh client and returns `client_id` + `client_secret`
+> in the same response (cold start, no signup). (Since v0.4.0.)
 >
 > **Plus a secret, since v0.5.0:** the server issues a per-client secret on
 > your FIRST call and returns it once as `client_secret` in the response
@@ -160,6 +162,8 @@ Tools (hosted MCP server, 9 tools):
   to 5 sources), +$0.005 per extra source. No LLM.
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
+- `job.events` — a job's full event history (every firing, every report run, with results + receipts).
+- `job.cancel` — cancel a pending/paused job; delivered results stay retrievable.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
   With a `wallet` it needs an EIP-191 signature (`timestamp` + `signature`
   arguments); without a wallet it returns your free-tier balance.
