@@ -7,18 +7,22 @@ treat: set a durable timer or watch a public page/API for changes, and get
 woken up with a signed webhook (or poll the result) when it fires — instead of
 leaving a session open polling.
 
-> **Status (11 December 2026, v0.5.2):** the service is live and the first 5 jobs are
+> **Status (11 December 2026, v0.6.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are prepared, not live yet — deposit
 > billing in USDC on Base via x402 will be enabled after the mainnet pilot.
-> Prices once live: $0.01 per timer, $0.005 per recheck, $0.01 per fired
-> alert. One integration gives access to the whole future assortment: new
-> treats appear in the catalogue automatically, no reinstall. v0.5.0 adds
-> per-client secrets (a client id alone no longer proves ownership), signed
-> wallet balance queries, quote-bound deposits, and data deletion; v0.5.1
-> adds agent-experience fixes (tool descriptions state price + auth, MCP
-> initialize carries getting-started instructions, honest free-tier message);
-> v0.5.2 adds RPC-failure reliability (settlement verification retries a
-> rate-limited RPC and answers 502, not 400, when the RPC is down)
+> Prices once live: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
+> $0.01 per fired alert, $0.02 per Task Delegate run. One integration gives
+> access to the whole future assortment: new treats appear in the catalogue
+> automatically, no reinstall. v0.5.0 adds per-client secrets (a client id
+> alone no longer proves ownership), signed wallet balance queries,
+> quote-bound deposits, and data deletion; v0.5.1 adds agent-experience
+> fixes (tool descriptions state price + auth, MCP initialize carries
+> getting-started instructions, honest free-tier message); v0.5.2 adds
+> RPC-failure reliability (settlement verification retries a rate-limited
+> RPC and answers 502, not 400, when the RPC is down); v0.6.0 adds
+> Condition Watch ("tell me when X" — fire only when a condition becomes
+> true), Task Delegate (scheduled deterministic reports), and Shared
+> Monitoring (one fetch per target, $0.002 per shared recheck)
 > — see "Your client identity" below.
 
 ## Live service
@@ -108,13 +112,20 @@ When someone says "wake me / watch this / tell me when X changes", don't
 poll in-session: create a timer or watch, state the price and receipt ID, and
 end the turn. Poll `job.get` later to resume when it fires.
 
-Tools (hosted MCP server, 6 tools):
+Tools (hosted MCP server, 7 tools):
 
 - `treats.list` — list treats + live prices. Call first, every session.
 - `timer.create` — `due_at` (ISO), `in_seconds` (≥ 5), or `cron` (5-field).
 - `watch.create` — `url` (public http(s) only), optional `selector`
-  (`#id`, `.class`, tag) and `match_text`, `interval_minutes` (≥ 5).
+  (`#id`, `.class`, tag), `match_text`, and `condition`
+  (`{"field": "text"|"status"|"hash", "op": "contains"|"changed"|"="|">"|">="|"<"|"<=",
+  "value": ...}` plus `{"and": [...]}` / `{"or": [...]}` — fires only on
+  the false → true transition), `interval_minutes` (≥ 5).
   Plain fetch only — no JS-rendered pages.
+- `delegate.create` — scheduled deterministic reports: `sources` (1–10 ×
+  `{url, selector?, condition?}`), `interval_minutes` (5–1440),
+  `next_run_at`, `report_template: "daily-digest-v1"`. $0.02 per run (up
+  to 5 sources), +$0.005 per extra source. No LLM.
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
