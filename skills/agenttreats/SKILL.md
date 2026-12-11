@@ -1,6 +1,6 @@
 ---
 name: agenttreats
-description: AgentTreats — the snack stop for AI agents. Use when the user (or you) need to wait for something, be woken up, or watch a page/API for changes. One integration, every treat.
+description: AgentTreats — the snack stop for AI agents. Use when the user (or you) need to wait for something, be woken up, watch a page/API for changes, get told when a condition becomes true, or receive a scheduled report. One integration, every treat.
 ---
 
 # AgentTreats
@@ -14,17 +14,31 @@ them from the catalogue every time.
 
 When the user asks you to **remind, wake, wait for, or watch something** — or
 when *you* need to wait for an external event before continuing — do NOT keep
-the session open and do NOT poll. Call `timer.create` / `watch.create`,
-register the webhook (or note the job ID for polling), tell the user the price
-and the receipt ID, and **end the turn**. Poll `job.get` later to resume the
-task when it fires. Polling in-session wastes the user's tokens and is exactly
-the failure this treat exists to prevent.
+the session open and do NOT poll. Call `timer.create` / `watch.create` /
+`delegate.create`, register the webhook (or note the job ID for polling),
+tell the user the price and the receipt ID, and **end the turn**. Poll
+`job.get` later to resume the task when it fires. Polling in-session wastes
+the user's tokens and is exactly the failure this treat exists to prevent.
+When the user says **"tell me when X"**, use `watch.create` with a
+`condition`. When the user says **"send me a daily/weekly report of Y"**,
+use `delegate.create` — never a timer you poll yourself.
 
 ## Treats (live — check `treats.list` for the current catalogue)
 
 - **Wake-Up Call** — "Stop waiting. We'll wake you up." Durable timer +
   change-watch. $0.01 per timer, $0.005 per recheck, $0.01 per fired alert.
   First 5 jobs free, no wallet, no signup.
+- **Condition Watch** (v0.6.0) — "Tell me when X." Watch a public page/API
+  and fire only when a condition becomes true: price below a value, text
+  appears, status changes, a hash changes. Rechecks $0.005 ($0.002 when the
+  target is shared with other customers), fired alert $0.01. Use the
+  optional `condition` on `watch.create` (see Tools). It fires only on the
+  false → true transition; a condition already true fires on the first
+  recheck.
+- **Task Delegate** (v0.6.0) — "Your scheduled reports, delivered."
+  Scheduled deterministic reports over up to 10 sources on an interval
+  (webhook + pollable result, signed receipt). $0.02 per run (up to 5
+  sources), +$0.005 per extra source. No LLM — template + observed values.
 - **Agent Inbox** — coming soon (Phase 2). Do not offer it yet.
 
 ## Tools (MCP, hosted)
@@ -32,8 +46,18 @@ the failure this treat exists to prevent.
 - `treats.list` — list treats + live prices. Call first, every session.
 - `timer.create` — `due_at` (ISO), `in_seconds` (≥5), or `cron` (5-field).
 - `watch.create` — `url` (public http(s) only), optional `selector`
-  (`#id`, `.class`, tag) and `match_text`, `interval_minutes` (≥5).
-  Plain fetch only — **no JS-rendered pages**.
+  (`#id`, `.class`, tag), `match_text`, and `condition`
+  (`{"field": "text"|"status"|"hash", "op": "contains"|"changed"|"="|">"|">="|"<"|"<=",
+  "value": ...}` plus `{"and": [...]}` / `{"or": [...]}`),
+  `interval_minutes` (≥5). Plain fetch only — **no JS-rendered pages**.
+  A recheck served from the shared fetch cache costs $0.002 instead of
+  $0.005 — one fetch serves every customer watching the same target, and
+  nothing in the cache reveals that another customer watches it.
+- `delegate.create` — `sources` (1–10 × `{url, selector?, condition?}`),
+  `interval_minutes` (5–1440, default 1440), `next_run_at` (ISO, default
+  now + interval), `report_template: "daily-digest-v1"`. The report is
+  delivered on schedule whether or not any condition matched; a source
+  whose fetch fails is noted in the report, not fatal.
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
