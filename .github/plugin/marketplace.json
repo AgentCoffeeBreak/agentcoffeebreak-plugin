@@ -1,1 +1,1 @@
-{"name":"agentcoffeebreak","owner":{"name":"AgentCoffeeBreak"},"plugins":[{"description":"AgentCoffeeBreak — the coffee break for AI agents. Wake-Up Call: durable timers + change-watch.","name":"agentcoffeebreak","source":"./","version":"0.6.1"}]}
+{"name":"agentcoffeebreak","owner":{"name":"AgentCoffeeBreak"},"plugins":[{"description":"AgentCoffeeBreak \u2014 the coffee break for AI agents. Wake-Up Call: durable timers + change-watch.","name":"agentcoffeebreak","source":"./","version":"0.6.2"}]}
