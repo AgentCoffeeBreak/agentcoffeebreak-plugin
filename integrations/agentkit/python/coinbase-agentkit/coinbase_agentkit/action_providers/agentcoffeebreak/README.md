@@ -58,7 +58,7 @@ Optional: `AGENTCOFFEEBREAK_BASE_URL` overrides the service base URL (default `h
 
 - The first **5 jobs per client are free**.
 - Paid jobs are billed from a USDC deposit balance on Base (minimum top-up $2.50).
-- **Payments are NOT live yet.** The service reports `prepared_not_live` and job creation past the free tier returns an honest 402 until deposits open. This provider never attempts a deposit or a payment, and `get_balance` normally reports a zero balance with `payments_enabled=false` today.
+- **Payments are live** (USDC on Base, since 11 December 2026). The service reports both rails `live` and job creation past the free tier draws on the deposit balance. This provider never attempts a deposit or a payment itself, and `get_balance` reports your real balance with `payments_enabled=true`.
 
 ## Adding New Actions
 
