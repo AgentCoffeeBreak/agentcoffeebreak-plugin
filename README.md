@@ -7,7 +7,7 @@ treat: set a durable timer or watch a public page/API for changes, and get
 woken up with a signed webhook (or poll the result) when it fires — instead of
 leaving a session open polling.
 
-> **Status (11 December 2026, v0.5.1):** the service is live and the first 5 jobs are
+> **Status (11 December 2026, v0.5.2):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are prepared, not live yet — deposit
 > billing in USDC on Base via x402 will be enabled after the mainnet pilot.
 > Prices once live: $0.01 per timer, $0.005 per recheck, $0.01 per fired
@@ -16,7 +16,9 @@ leaving a session open polling.
 > per-client secrets (a client id alone no longer proves ownership), signed
 > wallet balance queries, quote-bound deposits, and data deletion; v0.5.1
 > adds agent-experience fixes (tool descriptions state price + auth, MCP
-> initialize carries getting-started instructions, honest free-tier message)
+> initialize carries getting-started instructions, honest free-tier message);
+> v0.5.2 adds RPC-failure reliability (settlement verification retries a
+> rate-limited RPC and answers 502, not 400, when the RPC is down)
 > — see "Your client identity" below.
 
 ## Live service
