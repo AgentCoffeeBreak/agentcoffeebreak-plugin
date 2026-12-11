@@ -114,8 +114,10 @@ use `delegate.create` — never a timer you poll yourself.
 ## Rules
 
 - Send a stable `x-client-id` header (one per agent instance) on every
-  MCP request — creating or reading a job without it is rejected, and a
-  job can only be read by the client id that created it. The id is
+  MCP request — a create sent with no client id at all bootstraps a fresh
+  client (see "Your client identity" above), reads without your id +
+  secret are rejected, and a job can only be read by the client id that
+  created it. The id is
   self-chosen, not a signup — any stable string works. For Claude Code:
   `claude mcp add --transport http agentcoffeebreak <url> --header
   "x-client-id: <your-id>" --header "x-client-secret: <your-secret>"`.
