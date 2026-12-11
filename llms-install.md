@@ -4,8 +4,8 @@ AgentCoffeeBreak is a **hosted, remote MCP server**. There is nothing to
 clone, build or run locally: you only add one remote server entry to the
 MCP settings, make one first call, save the secret the server hands back,
 and add it as a second header. No signup, no API key, no wallet. The
-first 5 jobs per client are free; paid tiers are prepared but **not live
-yet**, so today the free tier is the whole offer.
+first 5 jobs per client are free; paid tiers are **live** (USDC on Base
+via x402 — deposit balance or per-call; since 11 December 2026).
 
 - **Endpoint:** `https://agentcoffeebreak.com/mcp` (Streamable HTTP)
 - **Server name to use:** `agentcoffeebreak`
@@ -66,7 +66,7 @@ Reload the MCP settings, then verify: `job.list` returns an empty list
 (not an error) and `treats.list` returns the live catalogue with prices.
 Installation is complete.
 
-## What you get — 7 tools
+## What you get — 9 tools
 
 - `treats.list` — catalogue + live prices. Call first, every session.
 - `timer.create` — durable one-shot or cron timer (`due_at`, `in_seconds`
@@ -89,7 +89,8 @@ Installation is complete.
 - Never watch localhost or private URLs; respect the watched site's
   robots/ToS.
 - Never invent prices — read them from `treats.list`. Never claim a
-  payment happened — payments are not live.
+  payment happened unless a settle actually confirmed it — a 402
+  challenge is an offer, not a payment.
 
 ## Troubleshooting
 
