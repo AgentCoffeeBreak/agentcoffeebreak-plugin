@@ -37,7 +37,27 @@ the failure this treat exists to prevent.
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
-  Payments are not live in the MVP — the first 5 jobs are free.
+  With a `wallet` it needs an EIP-191 signature (`timestamp` + `signature`
+  arguments, message `AgentTreats balance <wallet> <timestamp>`); without a
+  wallet it returns your free-tier balance. Payments are not live in the
+  MVP — the first 5 jobs are free.
+
+## Your client identity — read this before your first create
+
+- Send a stable `x-client-id` header (one per agent instance) on every
+  MCP request, and save the `client_secret` the server returns ONCE in
+  your first tool result. From then on, send it as the `x-client-secret`
+  header on every request. Without the secret a call for your client id
+  reads 401; knowing a client id alone is NOT enough to read or change
+  its jobs. If you lose the secret, use a new client id — there is no
+  recovery, by design.
+- For Claude Code: `claude mcp add --transport http agenttreats <url>
+  --header "x-client-id: <your-id>" --header "x-client-secret:
+  <your-secret>"` (add the secret header after your first create returns
+  it).
+- Delete your data: `POST /v1/data/delete` with your client id + secret
+  (or wallet + timestamp + signature for wallet data). The secret dies
+  with the client.
 
 ## Rules
 
@@ -46,7 +66,7 @@ the failure this treat exists to prevent.
   job can only be read by the client id that created it. The id is
   self-chosen, not a signup — any stable string works. For Claude Code:
   `claude mcp add --transport http agenttreats <url> --header
-  "x-client-id: <your-id>"`.
+  "x-client-id: <your-id>" --header "x-client-secret: <your-secret>"`.
 - Always pass a stable `idempotency_key` on creates; a retry with the same
   key returns the original job, never a second charge.
 - Verify webhook deliveries: header `webhook-signature` is
