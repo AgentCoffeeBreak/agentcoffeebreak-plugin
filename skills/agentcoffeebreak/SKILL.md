@@ -82,8 +82,9 @@ use `delegate.create` — never a timer you poll yourself.
 - `billing.balance` — the shared deposit balance (one balance, all treats).
   With a `wallet` it needs an EIP-191 signature (`timestamp` + `signature`
   arguments, message `AgentCoffeeBreak balance <wallet> <timestamp>`); without a
-  wallet it returns your free-tier balance. Payments are not live in the
-  MVP — the first 5 jobs are free.
+  wallet it returns your free-tier balance. Payments are live (USDC on
+  Base, since 2026-12-11) — the first 5 jobs are free; never claim a
+  payment happened unless a settle actually confirmed it.
 
 ## Your client identity — read this before your first create
 
