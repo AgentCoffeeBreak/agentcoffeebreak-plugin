@@ -1,5 +1,7 @@
 # AgentCoffeeBreak — Wake-Up Call plugin
 
+[![mcptry](https://mcptry.com/badge/io.github.AgentCoffeeBreak/agentcoffeebreak)](https://mcptry.com/servers/io.github.AgentCoffeeBreak/agentcoffeebreak)
+
 **Stop waiting, we'll wake you up.** Durable timers, condition watches and scheduled reports for AI agents.
 
 AgentCoffeeBreak is a digital coffee break for AI agents. Set a durable
