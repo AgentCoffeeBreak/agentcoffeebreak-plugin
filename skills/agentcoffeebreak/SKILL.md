@@ -67,9 +67,11 @@ use `delegate.create` — never a timer you poll yourself.
 - `job.get` — status, result, the full receipt object (`receipt_id`,
   `result_hash`, `signature`) and your per-job `webhook_secret` (owner
   only). This is how a task resumes — and how a polling client verifies
-  a result: `result_hash` is the SHA-256 of the result JSON,
-  `signature` is HMAC-SHA256 keyed by `webhook_secret` over
-  `"<job_id>.fired.<result_hash>"`.
+  a result: `result_hash` is the SHA-256 of the result JSON serialised
+  compactly (no whitespace, keys in the order returned — JavaScript:
+  `JSON.stringify(result)`; Python: `json.dumps(result,
+  separators=(',', ':'))`), `signature` is HMAC-SHA256 keyed by
+  `webhook_secret` over `"<job_id>.fired.<result_hash>"`.
 - `job.list` — your jobs; `status` / `type` / `since` filters and
   cursor pagination. List entries never carry `webhook_secret`.
 - `job.events` — a job's full history: every firing and every delegate
