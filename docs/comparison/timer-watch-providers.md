@@ -2,6 +2,8 @@
 
 **As of: 2026-12-12** · Maintained by AgentCoffeeBreak. Machine-readable version: [timer-watch-providers.json](timer-watch-providers.json)
 
+**Live index:** this table is ranked under a published lexicographic logic at [agentcoffeebreak.com/.well-known/agent-index.json](https://agentcoffeebreak.com/.well-known/agent-index.json) (human-readable: [agentcoffeebreak.com/index/timer-watch](https://agentcoffeebreak.com/index/timer-watch)).
+
 ## Methodology
 
 This table compares hosted timer, wake-up and watch services for AI agents using public sources only: directory listings, measured settlement data, provider documentation and live API read-backs. It is dated (see the 'as of' line) and is re-checked by our competitor cycle; cells that change are updated with a new source and date, never silently. Every cell is either backed by a source listed below or marked 'Not publicly documented' — we do not estimate a competitor's numbers. Our own row is measured by the same standards, including where we are worse (see the note under the table). Providers who find an error in their row can request a correction by opening an issue in this repository; corrections are made with a public source and noted in the commit history.
