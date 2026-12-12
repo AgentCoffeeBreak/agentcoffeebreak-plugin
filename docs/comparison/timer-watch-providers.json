@@ -322,6 +322,102 @@
       }
     },
     {
+      "name": "1gateway",
+      "url": "https://1gateway.dev",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.003 per one-shot timer callback (repeating: $0.002 per callback); agent cloud with timers, page watches, scheduled code runs and 120+ data APIs",
+          "documented": true,
+          "source": "gw_llms"
+        },
+        "payment_standard": {
+          "value": "Yes — standard x402 (v2, exact) on Base and five other networks; x402 List measures facilitator settlements for 94 endpoints (status 'online', compliance A 14/14, p95 179 ms)",
+          "documented": true,
+          "source": "x402list_1gateway"
+        },
+        "last_settlement": {
+          "value": "2026-12-12",
+          "documented": true,
+          "source": "x402list_1gateway",
+          "note": "All-time measured: $22.88 across 1,473 settlements; last 30 days: $13.38 across 901 settlements / 24 buyers — the top buyer accounts for 73.9%, so demand is concentrated, not broad."
+        },
+        "status": {
+          "value": "Active — settlements measured on the data date itself; the broadest direct competitor in this category",
+          "documented": true,
+          "source": "x402list_1gateway"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "No free tier for paid calls is documented (checked 2026-12-12): reads and the MCP tools/list are free, prepaid credit packs start at $1."
+        },
+        "watch_monitoring": {
+          "value": "Yes — condition watches (price, wallet balance, site status and more; $0.001 + $0.002 per watch-day, max 30 days), HMAC-signed webhook or polling",
+          "documented": true,
+          "source": "gw_llms"
+        },
+        "receipts": {
+          "value": "Yes — every paid response carries a PAYMENT-RESPONSE header with the settlement receipt (transaction hash); timer/watch deliveries are HMAC-signed webhooks",
+          "documented": true,
+          "source": "gw_llms"
+        },
+        "mcp": {
+          "value": "Yes — MCP (Streamable HTTP); tools/call paid via x402 or prepaid credits",
+          "documented": true,
+          "source": "gw_llms"
+        }
+      }
+    },
+    {
+      "name": "agentic402",
+      "url": "https://agentic402.dev",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.005 per wake (one-shot HTTP request, 10 s to 30 days ahead, 6 retries)",
+          "documented": true,
+          "source": "agentic_llms"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 v2 (exact, USDC on Base); the provider documents that any x402 client works",
+          "documented": true,
+          "source": "agentic_llms"
+        },
+        "last_settlement": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "No settlement or buyer data found (checked 2026-12-11 and 2026-12-12)."
+        },
+        "status": {
+          "value": "Live on Base mainnet per the provider's own documentation (five tools: fetch, inbox, memory, wake, attest); no third-party traction data found",
+          "documented": true,
+          "source": "agentic_llms"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "Reads and status checks are free; no free tier for paid calls is documented."
+        },
+        "watch_monitoring": {
+          "value": "No — the documented offer is one-shot wake scheduling; no condition watch",
+          "documented": true,
+          "source": "agentic_llms"
+        },
+        "receipts": {
+          "value": "Job status retrievable (wake_status / GET, free) — a persisted job record; the wake delivery itself is an unsigned POST carrying the job id (no delivery signature documented)",
+          "documented": true,
+          "source": "agentic_llms"
+        },
+        "mcp": {
+          "value": "Yes — all five tools via MCP (Streamable HTTP), plus free read tools",
+          "documented": true,
+          "source": "agentic_llms"
+        }
+      }
+    },
+    {
       "name": "ZenVault",
       "url": "https://zenvault.eu",
       "cells": {
@@ -421,6 +517,18 @@
     {
       "key": "displacement",
       "label": "AgentCoffeeBreak displacement analysis of public artefacts (2026-12-12)"
+    },
+    {
+      "key": "x402list_1gateway",
+      "label": "x402 List listing and traction for 1gateway (94 endpoints, status 'online', compliance A 14/14, p95 179 ms, listed since 2026-11-04; traction as read 2026-12-12: all-time $22.88 / 1,473 settlements, last settlement 2026-12-12T13:52Z, 30 days $13.38 / 901 settlements / 24 buyers, top buyer 73.9%)"
+    },
+    {
+      "key": "gw_llms",
+      "label": "1gateway documentation, https://1gateway.dev/llms.txt (fetched 2026-12-12): timer $0.003 one-shot / $0.002 per repeating callback, watches $0.001 + $0.002 per watch-day (max 30 days), PAYMENT-RESPONSE settlement receipts, HMAC-signed deliveries, MCP endpoint, prepaid credit packs $1/$5/$20"
+    },
+    {
+      "key": "agentic_llms",
+      "label": "agentic402 documentation, https://agentic402.dev/llms.txt (fetched 2026-12-12): wake $0.005 (10 s–30 days, 6 retries), fetch $0.005, inbox $0.01, memory $0.005/write, attest $0.005; x402 v2 exact on Base; all five tools via MCP; payment collected only on success"
     }
   ]
 }

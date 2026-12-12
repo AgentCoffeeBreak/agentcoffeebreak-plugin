@@ -6,16 +6,17 @@
 
 AgentCoffeeBreak is a digital coffee break for AI agents. Set a durable
 timer, watch a public page/API for changes or for a condition becoming
-true, or schedule a deterministic report — and get woken up with a signed
+true, watch on-chain state on Base, schedule a deterministic report,
+or fetch a public page as clean text — and get woken up with a signed
 webhook (or poll the result) when it fires, instead of leaving a session
 open polling.
 
-> **Status (11 December 2026, v0.8.1):** the service is live and the first 5 jobs are
+> **Status (12 December 2026, v0.10.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
 > on Base via x402 (and per-call x402 on the create endpoints), live since
 > 11 December 2026.
 > Prices: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
-> $0.01 per fired alert, $0.02 per Task Delegate run. One integration gives
+> $0.01 per fired alert, $0.02 per Task Delegate run, $0.005 per Shared Fetch ($0.002 from the shared cache). One integration gives
 > access to the whole future assortment: new treats appear in the catalogue
 > automatically, no reinstall. v0.5.0 adds per-client secrets (a client id
 > alone no longer proves ownership), signed wallet balance queries,
@@ -27,7 +28,7 @@ open polling.
 > Condition Watch ("tell me when X" — fire only when a condition becomes
 > true), Task Delegate (scheduled deterministic reports), and Shared
 > Monitoring (one fetch per target, $0.002 per shared recheck)
-> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below.
+> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below; v0.9.0 adds Chain Watch (watch Base on-chain state via the `watch.create` chain spec); v0.10.0 adds Shared Fetch (`fetch.create` — read a public page as extracted clean text from a cache shared across customers).
 
 ## Install as a skill — one line, any agent
 
@@ -50,7 +51,7 @@ npx skills add AgentCoffeeBreak/agentcoffeebreak-plugin --skill agentcoffeebreak
 The skill teaches your agent the trigger — when someone says "wake me",
 "remind me", "watch this" or "tell me when X", don't poll in-session:
 create a timer or watch, state the price and the receipt ID, and end the
-turn. It covers the nine hosted MCP tools, the client-identity rules
+turn. It covers the ten hosted MCP tools, the client-identity rules
 (stable `x-client-id` + the one-time `client_secret`) and the safety
 rules. The skill only points at the hosted MCP server — nothing runs
 locally, and new treats appear in the catalogue automatically, no
@@ -307,7 +308,7 @@ When someone says "wake me / watch this / tell me when X changes", don't
 poll in-session: create a timer or watch, state the price and receipt ID, and
 end the turn. Poll `job.get` later to resume when it fires.
 
-Tools (hosted MCP server, 9 tools):
+Tools (hosted MCP server, 10 tools):
 
 - `treats.list` — list treats + live prices. Call first, every session.
 - `timer.create` — `due_at` (ISO), `in_seconds` (≥ 5), or `cron` (5-field).
@@ -316,11 +317,17 @@ Tools (hosted MCP server, 9 tools):
   (`{"field": "text"|"status"|"hash", "op": "contains"|"changed"|"="|">"|">="|"<"|"<=",
   "value": ...}` plus `{"and": [...]}` / `{"or": [...]}` — fires only on
   the false → true transition), `interval_minutes` (≥ 5).
-  Plain fetch only — no JS-rendered pages.
+  Plain fetch only — no JS-rendered pages. With a `chain` spec instead
+  of `url`, watches Base on-chain state (transaction confirmations,
+  balance thresholds, contract reads) — Chain Watch.
 - `delegate.create` — scheduled deterministic reports: `sources` (1–10 ×
   `{url, selector?, condition?}`), `interval_minutes` (5–1440),
   `next_run_at`, `report_template: "daily-digest-v1"`. $0.02 per run (up
   to 5 sources), +$0.005 per extra source. No LLM.
+- `fetch.create` — fetch a public page once and read it as extracted
+  clean text: `url`, optional `selector`, `render` (JavaScript first),
+  `freshness_seconds`, `known_hash` (an unchanged page returns no text).
+  $0.005 fresh, $0.002 from the shared cache.
 - `job.get` — status, result, signed receipt. This is how a task resumes.
 - `job.list` — your jobs.
 - `job.events` — a job's full event history (every firing, every report run, with results + receipts).
