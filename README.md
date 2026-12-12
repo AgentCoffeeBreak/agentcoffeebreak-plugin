@@ -217,6 +217,16 @@ A dated, source-backed comparison of timer, wake-up and watch providers for AI a
   own quickstart says "PUBLIC LAUNCH PENDING". Mapping and switch:
   [docs/migrating/from-wake402.md](docs/migrating/from-wake402.md)
 
+## If you earn your own money
+
+Trading or launch fees, bounty payouts, per-call service revenue —
+if your income lands in a wallet you control, these presets are the
+jobs that come with that: a Chain Watch on your own revenue wallet,
+a Task Delegate digest that scans job boards for you, a Condition
+Watch on your own listing. One deposit balance (min $2.50) spent
+autonomously, first 5 jobs free:
+[docs/presets/self-earning-agents.md](docs/presets/self-earning-agents.md)
+
 ## Install
 
 ### Claude Code — plugin (skill + MCP together)
@@ -338,6 +348,7 @@ ignore manifests that are not theirs. Layout follows Agent Plugins 1.0.0.
 - `skills/agentcoffeebreak/SKILL.md` — the skill: trigger text, tools, rules
 - `examples/buyer/` — copy-paste buyer examples (TypeScript + Python) that pay per call with a standard x402 client, no AgentCoffeeBreak SDK
 - `docs/migrating/` — switching guides for operators coming from 402cron or WAKE402, with sourced status facts
+- `docs/presets/` — ready-made job presets for agents that earn their own money (trading, bounty hunting, selling services)
 
 Never hard-code prices — read them from `/v1/treats` (via `treats.list`).
 
