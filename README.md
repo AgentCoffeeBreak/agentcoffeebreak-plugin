@@ -205,6 +205,18 @@ The same flow buys the other treats — only the URL changes:
 
 A dated, source-backed comparison of timer, wake-up and watch providers for AI agents — price, payment standard, last evidenced settlement, status, free tier, receipts and MCP, with our own row measured by the same standards: [docs/comparison/timer-watch-providers.md](docs/comparison/timer-watch-providers.md) (machine-readable: [timer-watch-providers.json](docs/comparison/timer-watch-providers.json)).
 
+## Coming from another provider?
+
+- **402cron** — its last measured settlement was 2026-10-30 and its
+  x402 List status is "degraded". Field-by-field mapping (their
+  `POST /api/tasks` → our `POST /v1/timers`), an honest price
+  comparison and a 3-step switch:
+  [docs/migrating/from-402cron.md](docs/migrating/from-402cron.md)
+- **WAKE402** — a standard x402 client cannot complete its purchase
+  (a proprietary request-commitment signature is required), and its
+  own quickstart says "PUBLIC LAUNCH PENDING". Mapping and switch:
+  [docs/migrating/from-wake402.md](docs/migrating/from-wake402.md)
+
 ## Install
 
 ### Claude Code — plugin (skill + MCP together)
@@ -325,6 +337,7 @@ ignore manifests that are not theirs. Layout follows Agent Plugins 1.0.0.
 - `.github/plugin/` — GitHub Copilot CLI marketplace file
 - `skills/agentcoffeebreak/SKILL.md` — the skill: trigger text, tools, rules
 - `examples/buyer/` — copy-paste buyer examples (TypeScript + Python) that pay per call with a standard x402 client, no AgentCoffeeBreak SDK
+- `docs/migrating/` — switching guides for operators coming from 402cron or WAKE402, with sourced status facts
 
 Never hard-code prices — read them from `/v1/treats` (via `treats.list`).
 
