@@ -1,0 +1,426 @@
+{
+  "title": "Timer / wake-up / watch providers for AI agents — a sourced comparison",
+  "as_of": "2026-12-12",
+  "maintained_by": "AgentCoffeeBreak",
+  "methodology": "This table compares hosted timer, wake-up and watch services for AI agents using public sources only: directory listings, measured settlement data, provider documentation and live API read-backs. It is dated (see the 'as of' line) and is re-checked by our competitor cycle; cells that change are updated with a new source and date, never silently. Every cell is either backed by a source listed below or marked 'Not publicly documented' — we do not estimate a competitor's numbers. Our own row is measured by the same standards, including where we are worse (see the note under the table). Providers who find an error in their row can request a correction by opening an issue in this repository; corrections are made with a public source and noted in the commit history.",
+  "undocumented_value": null,
+  "undocumented_label": "Not publicly documented",
+  "columns": [
+    {
+      "key": "price_per_timer",
+      "label": "Price per timer / wake-up"
+    },
+    {
+      "key": "payment_standard",
+      "label": "Payable by any standard x402 client?"
+    },
+    {
+      "key": "last_settlement",
+      "label": "Last evidenced settlement"
+    },
+    {
+      "key": "status",
+      "label": "Status"
+    },
+    {
+      "key": "free_tier",
+      "label": "Free tier"
+    },
+    {
+      "key": "watch_monitoring",
+      "label": "Watch / monitoring"
+    },
+    {
+      "key": "receipts",
+      "label": "Receipts / proof of delivery"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP server"
+    }
+  ],
+  "providers": [
+    {
+      "name": "AgentCoffeeBreak",
+      "url": "https://agentcoffeebreak.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.01 per timer",
+          "documented": true,
+          "source": "own_treats"
+        },
+        "payment_standard": {
+          "value": "Yes — plain x402 (exact, EIP-3009); the challenge carries the spec-required `extra` domain fields, verified live against the on-chain USDC domain",
+          "documented": true,
+          "source": "own_probe"
+        },
+        "last_settlement": {
+          "value": "2026-12-12 — the operator's own pilot payment (1 wallet, $0.01); external settlements: none yet",
+          "documented": true,
+          "source": "own_trust"
+        },
+        "status": {
+          "value": "Active — payments live since 2026-12-11",
+          "documented": true,
+          "source": "own_trust"
+        },
+        "free_tier": {
+          "value": "Yes — first 5 jobs per client free, no wallet, no signup",
+          "documented": true,
+          "source": "own_treats"
+        },
+        "watch_monitoring": {
+          "value": "Yes — Condition Watch (page/API conditions), Chain Watch (Base on-chain), Shared Fetch",
+          "documented": true,
+          "source": "own_treats"
+        },
+        "receipts": {
+          "value": "Yes — signed webhooks; every job result carries a persisted receipt, retrievable via job.get / job.events",
+          "documented": true,
+          "source": "own_readme"
+        },
+        "mcp": {
+          "value": "Yes — hosted remote MCP server",
+          "documented": true,
+          "source": "own_readme"
+        }
+      }
+    },
+    {
+      "name": "WAKE402",
+      "url": "https://wake402.agentwake.workers.dev",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.002 per wake",
+          "documented": true,
+          "source": "x402list"
+        },
+        "payment_standard": {
+          "value": "No — requires a proprietary EIP-712 'wake402-request-commitment' extension on top of x402; generic x402 clients and routers cannot pay",
+          "documented": true,
+          "source": "wake402_quickstart"
+        },
+        "last_settlement": {
+          "value": "2026-08-30",
+          "documented": true,
+          "source": "x402list_traction",
+          "note": "All-time measured: $0.26 across 9 settlements."
+        },
+        "status": {
+          "value": "Listed 'online / payment-ready' (x402 List, last checked 2026-12-12), but no measured sale since 2026-08-30; the provider's own quickstart declares 'PUBLIC LAUNCH PENDING'",
+          "documented": true,
+          "source": "x402list"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "watch_monitoring": {
+          "value": "No — the documented offer is one-shot wake callbacks only",
+          "documented": true,
+          "source": "register"
+        },
+        "receipts": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "mcp": {
+          "value": "Yes — remote MCP and a downloadable TypeScript client",
+          "documented": true,
+          "source": "wake402_docs"
+        }
+      }
+    },
+    {
+      "name": "402cron",
+      "url": "https://402cron.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.0005–$0.001 per delivery attempt (charged per attempt, not per success); prepaid credits: Trial $0.02/20, Starter $1/2,000, Month $25/50,000",
+          "documented": true,
+          "source": "register"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 settlements measured via facilitator; x402 List marks the service payment-ready",
+          "documented": true,
+          "source": "x402list_traction"
+        },
+        "last_settlement": {
+          "value": "2026-10-30",
+          "documented": true,
+          "source": "x402list_traction",
+          "note": "All-time measured: $45.41 across 665 settlements."
+        },
+        "status": {
+          "value": "Degraded — x402 List status 'degraded'; the MCP endpoint still answers live checks (Serverdex: 'Active / Working', 2026-12-08), but no settlement has been measured since 2026-10-30",
+          "documented": true,
+          "source": "serverdex"
+        },
+        "free_tier": {
+          "value": "No free tier documented — the cheapest entry is a paid trial ($0.02 / 20 deliveries)",
+          "documented": true,
+          "source": "register"
+        },
+        "watch_monitoring": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "receipts": {
+          "value": "Signed webhook deliveries (provider-stated offer)",
+          "documented": true,
+          "source": "register"
+        },
+        "mcp": {
+          "value": "Yes — MCP Registry entry com.402cron/402cron",
+          "documented": true,
+          "source": "mcp_registry"
+        }
+      }
+    },
+    {
+      "name": "cron402",
+      "url": "https://agentcron.site",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.008 per run; prepaid run credits (1 / 10 / 100 runs)",
+          "documented": true,
+          "source": "register"
+        },
+        "payment_standard": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "EIP-712 wallet management is documented; whether a generic x402 client can pay is not publicly evidenced, and no settlements are publicly measured (checked 2026-12-11)."
+        },
+        "last_settlement": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "No settlement or buyer data found (checked 2026-12-11)."
+        },
+        "status": {
+          "value": "Active — project appears maintained (repo, dashboard, docs); demand not publicly documented",
+          "documented": true,
+          "source": "displacement"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "watch_monitoring": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "receipts": {
+          "value": "Run log (last 100 runs / 30 days)",
+          "documented": true,
+          "source": "register"
+        },
+        "mcp": {
+          "value": "Yes — MCP server, 10 tools (MCP Registry: io.github.userdefault13/cron402-mcp)",
+          "documented": true,
+          "source": "mcp_registry"
+        }
+      }
+    },
+    {
+      "name": "Rasphia",
+      "url": "https://rasphia.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0 — free (proof-of-work instead of payment)",
+          "documented": true,
+          "source": "register"
+        },
+        "payment_standard": {
+          "value": "Not applicable — no payment model (proof-of-work)",
+          "documented": true,
+          "source": "register"
+        },
+        "last_settlement": {
+          "value": "Not applicable — no payment model",
+          "documented": true,
+          "source": "register"
+        },
+        "status": {
+          "value": "Active — MCP Registry entry active since 2026-12-05; Serverdex live check 203 ms (2026-12-09)",
+          "documented": true,
+          "source": "serverdex"
+        },
+        "free_tier": {
+          "value": "Yes — the whole service is free, no account",
+          "documented": true,
+          "source": "register"
+        },
+        "watch_monitoring": {
+          "value": "No condition watch documented — timers, a temporary inbox (~1 h) and a webhook catcher (last 20 requests) are ephemeral",
+          "documented": true,
+          "source": "register"
+        },
+        "receipts": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "mcp": {
+          "value": "Yes — 23 MCP tools (MCP Registry: io.github.jjhbk/rasphia-agent-tools)",
+          "documented": true,
+          "source": "mcp_registry"
+        }
+      }
+    },
+    {
+      "name": "HALOWERK",
+      "url": "https://halowerk.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.002 per wakeup",
+          "documented": true,
+          "source": "register"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 settlements via the Coinbase facilitator measured for one hub ($0.27 across 67 transfers, 30 days, Agenstry sync 2026-12-10)",
+          "documented": true,
+          "source": "agenstry"
+        },
+        "last_settlement": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "30-day inflow is evidenced up to the Agenstry sync of 2026-12-10; no single last-settlement date is published."
+        },
+        "status": {
+          "value": "Active — the provider's own catalogue lists 18,918 endpoints in 124 hubs (provider figure, 2026-12-11)",
+          "documented": true,
+          "source": "register"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "watch_monitoring": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "receipts": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "mcp": {
+          "value": null,
+          "documented": false,
+          "source": null
+        }
+      }
+    },
+    {
+      "name": "ZenVault",
+      "url": "https://zenvault.eu",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0 — free (paid credits discontinued in November 2026)",
+          "documented": true,
+          "source": "register"
+        },
+        "payment_standard": {
+          "value": "Not applicable — no active paid model (paid credits discontinued, HTTP 410)",
+          "documented": true,
+          "source": "register"
+        },
+        "last_settlement": {
+          "value": null,
+          "documented": false,
+          "source": null,
+          "note": "No active paid model to settle against."
+        },
+        "status": {
+          "value": "Active as a free service (Agenstry: 52/100)",
+          "documented": true,
+          "source": "agenstry"
+        },
+        "free_tier": {
+          "value": "Yes — everything free, no signup; 30-day TTL",
+          "documented": true,
+          "source": "register"
+        },
+        "watch_monitoring": {
+          "value": "Wake-ups and schedules yes; a condition watch is not publicly documented",
+          "documented": true,
+          "source": "register"
+        },
+        "receipts": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "mcp": {
+          "value": "Yes — MCP, 36 tools",
+          "documented": true,
+          "source": "register"
+        }
+      }
+    }
+  ],
+  "sources": [
+    {
+      "key": "own_treats",
+      "label": "AgentCoffeeBreak live catalogue, GET https://agentcoffeebreak.com/v1/treats (read 2026-12-12)"
+    },
+    {
+      "key": "own_trust",
+      "label": "AgentCoffeeBreak live trust surface, GET https://agentcoffeebreak.com/v1/trust (read 2026-12-12) — external wallets 0, operator pilot 1 wallet / $0.01"
+    },
+    {
+      "key": "own_probe",
+      "label": "AgentCoffeeBreak 402 challenge verification, competitor-cycle register item #7 (live read-back 2026-12-12: probe accepts[0].extra value-equal to the on-chain USDC domain)"
+    },
+    {
+      "key": "own_readme",
+      "label": "AgentCoffeeBreak service documentation (this repository's README, 'How it works')"
+    },
+    {
+      "key": "x402list",
+      "label": "x402 List service listings (WAKE402: online / payment-ready, last checked 2026-12-12T01:37Z, compliance A 14/14; 402cron: status 'degraded')"
+    },
+    {
+      "key": "x402list_traction",
+      "label": "x402 List traction data (measured facilitator settlements), data as of 2026-12-12T00:45Z"
+    },
+    {
+      "key": "wake402_quickstart",
+      "label": "WAKE402 quickstart, https://wake402.agentwake.workers.dev/quickstart (fetched 2026-12-12): proprietary wake402-request-commitment EIP-712 extension; 'PUBLIC LAUNCH PENDING'"
+    },
+    {
+      "key": "wake402_docs",
+      "label": "WAKE402 documentation (remote MCP, TypeScript client), reviewed 2026-12-12 in the displacement analysis"
+    },
+    {
+      "key": "serverdex",
+      "label": "Serverdex live checks: 402cron 'Active / Working' (2026-12-08); Rasphia 203 ms (2026-12-09)"
+    },
+    {
+      "key": "mcp_registry",
+      "label": "Official MCP Registry entries: com.402cron/402cron; io.github.userdefault13/cron402-mcp; io.github.jjhbk/rasphia-agent-tools"
+    },
+    {
+      "key": "agenstry",
+      "label": "Agenstry (HALOWERK hub sync 2026-12-10: $17.56 inflow / 1,079 transfers in 30 days, of which $0.27 / 67 transfers x402-settled via the Coinbase facilitator; ZenVault listing 52/100)"
+    },
+    {
+      "key": "register",
+      "label": "AgentCoffeeBreak competitor register (public provider pages, llms.txt files and directory listings as captured 2026-12-11 / 2026-12-12)"
+    },
+    {
+      "key": "displacement",
+      "label": "AgentCoffeeBreak displacement analysis of public artefacts (2026-12-12)"
+    }
+  ]
+}

@@ -201,6 +201,10 @@ asyncio.run(main())
 The same flow buys the other treats — only the URL changes:
 `POST /v1/watches`, `POST /v1/fetches`, `POST /v1/delegates`.
 
+## Compare providers
+
+A dated, source-backed comparison of timer, wake-up and watch providers for AI agents — price, payment standard, last evidenced settlement, status, free tier, receipts and MCP, with our own row measured by the same standards: [docs/comparison/timer-watch-providers.md](docs/comparison/timer-watch-providers.md) (machine-readable: [timer-watch-providers.json](docs/comparison/timer-watch-providers.json)).
+
 ## Install
 
 ### Claude Code — plugin (skill + MCP together)
