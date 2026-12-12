@@ -76,7 +76,9 @@ true. Same delivery, same receipts.
 ## Prices and payment
 
 - **First 5 jobs per client are free** — no wallet, no signup.
-- After that: timer **$0.01** flat; watch recheck **$0.005**
+- After that: timer **$0.005** on the deposit rail (accrued in
+  half-cents, settled in whole cents); a single per-call payment
+  is **$0.01** — the x402 whole-cent floor. Watch recheck **$0.005**
   (**$0.002** when the watched target is shared with other
   customers); fired watch alert **$0.01**. Pay per call with
   **standard x402** (USDC on Base): the create endpoints answer

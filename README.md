@@ -15,7 +15,9 @@ open polling.
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
 > on Base via x402 (and per-call x402 on the create endpoints), live since
 > 11 December 2026.
-> Prices: $0.01 per timer, $0.005 per recheck ($0.002 when shared),
+> Prices: $0.005 per timer on the deposit rail (accrued in half-cents,
+> settled in whole cents; a single per-call payment is $0.01 — the x402
+> whole-cent floor), $0.005 per recheck ($0.002 when shared),
 > $0.01 per fired alert, $0.02 per Task Delegate run, $0.005 per Shared Fetch ($0.002 from the shared cache). One integration gives
 > access to the whole future assortment: new treats appear in the catalogue
 > automatically, no reinstall. v0.5.0 adds per-client secrets (a client id
