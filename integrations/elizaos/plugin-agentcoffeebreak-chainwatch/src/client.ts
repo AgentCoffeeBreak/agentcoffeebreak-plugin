@@ -16,7 +16,7 @@
 // blocked at the edge before it reaches the service.
 
 export const DEFAULT_BASE_URL = 'https://agentcoffeebreak.com';
-export const USER_AGENT = 'elizaos-plugin-agentcoffeebreak-chainwatch/0.1.0';
+export const USER_AGENT = 'elizaos-plugin-agentcoffeebreak-chainwatch/0.2.0';
 
 export interface ChainSpecReceipt {
   kind: 'receipt';
@@ -39,6 +39,41 @@ export interface ChainSpecCall {
   decimals?: number;
 }
 export type ChainSpec = ChainSpecReceipt | ChainSpecBalance | ChainSpecCall;
+
+export interface DelegateSource {
+  url: string;
+  selector?: string;
+}
+
+export interface DelegateReportSource {
+  url: string;
+  status?: number | null;
+  value?: string | null;
+  error?: string | null;
+  shared?: boolean;
+  [key: string]: unknown;
+}
+
+export interface DelegateReport {
+  template?: string;
+  generated_at?: string;
+  run?: number;
+  sources?: DelegateReportSource[];
+  price_cents?: number;
+  charged_cents?: number;
+  [key: string]: unknown;
+}
+
+export interface FetchResult {
+  text?: string | null;
+  hash?: string;
+  previous_hash?: string | null;
+  changed?: boolean;
+  last_changed_at?: string | null;
+  shared?: boolean;
+  unchanged?: boolean;
+  [key: string]: unknown;
+}
 
 export interface PublicJob {
   id: string;
@@ -156,6 +191,66 @@ export class AgentCoffeeBreakClient {
     return this.request('POST', '/v1/watches', body);
   }
 
+  /**
+   * Create a Task Delegate (POST /v1/delegates): a recurring report
+   * over 1-10 public sources, delivered as a pollable result (and a
+   * signed webhook when configured). $0.02 per run for up to 5
+   * sources, +$0.005 per extra source; first 5 jobs per client free.
+   */
+  async createDelegate(
+    sources: DelegateSource[],
+    opts: {
+      intervalMinutes?: number;
+      nextRunAt?: string;
+      reportTemplate?: string;
+      webhookUrl?: string | null;
+    } = {},
+  ): Promise<Record<string, unknown>> {
+    const body: Record<string, unknown> = { sources };
+    if (opts.intervalMinutes) body.interval_minutes = opts.intervalMinutes;
+    if (opts.nextRunAt) body.next_run_at = opts.nextRunAt;
+    if (opts.reportTemplate) body.report_template = opts.reportTemplate;
+    const webhook = opts.webhookUrl ?? this.webhookUrl;
+    if (webhook) body.webhook_url = webhook;
+    return this.request('POST', '/v1/delegates', body);
+  }
+
+  /**
+   * Create a Shared Fetch (POST /v1/fetches): read one public page as
+   * extracted clean text. The job completes on the next service sweep
+   * (~60 s) - poll getJob for the result. $0.005 per fresh fetch,
+   * $0.002 when served from the shared cache; first 5 jobs free.
+   */
+  async createFetch(
+    url: string,
+    opts: {
+      selector?: string;
+      freshnessSeconds?: number;
+      knownHash?: string;
+      render?: boolean;
+      webhookUrl?: string | null;
+    } = {},
+  ): Promise<Record<string, unknown>> {
+    const body: Record<string, unknown> = { url };
+    if (opts.selector) body.selector = opts.selector;
+    if (opts.freshnessSeconds) body.freshness_seconds = opts.freshnessSeconds;
+    if (opts.knownHash) body.known_hash = opts.knownHash;
+    if (opts.render) body.render = true;
+    const webhook = opts.webhookUrl ?? this.webhookUrl;
+    if (webhook) body.webhook_url = webhook;
+    return this.request('POST', '/v1/fetches', body);
+  }
+
+  /** A job's full event history (every delegate run / firing). Free. */
+  async getJobEvents(jobId: string, limit = 50): Promise<Record<string, unknown>[]> {
+    const payload = await this.request(
+      'GET',
+      `/v1/jobs/${encodeURIComponent(jobId)}/events?limit=${Math.max(1, Math.min(100, limit))}`,
+    );
+    const events = payload.events;
+    return Array.isArray(events) ? (events as Record<string, unknown>[]) : [];
+  }
+
   /** One job: status, result and signed receipt. Free to poll. */
   async getJob(jobId: string): Promise<PublicJob> {
     const payload = await this.request('GET', `/v1/jobs/${encodeURIComponent(jobId)}`);
@@ -205,4 +300,41 @@ export function summarizeJob(job: PublicJob): string {
 
 export function isChainWatch(job: PublicJob): boolean {
   return job.type === 'watch' && job.treat_id === 'chain-watch';
+}
+
+export function isDelegate(job: PublicJob): boolean {
+  return job.type === 'delegate' && job.treat_id === 'task-delegate';
+}
+
+export function isFetch(job: PublicJob): boolean {
+  return job.type === 'fetch' && job.treat_id === 'shared-fetch';
+}
+
+/** Compact one-line summary of a delegate job incl. its latest report. */
+export function summarizeDelegate(job: PublicJob): string {
+  const parts = [`${job.id} [${job.status}]`];
+  const report = (job.result ?? null) as DelegateReport | null;
+  if (report && typeof report === 'object' && (report.run !== undefined || report.generated_at)) {
+    const sources = Array.isArray(report.sources) ? report.sources : [];
+    const ok = sources.filter((s) => !s.error).length;
+    parts.push(`runs: ${report.run ?? '?'}`);
+    parts.push(`last report: ${report.generated_at ?? 'unknown'}`);
+    parts.push(`sources ok: ${ok}/${sources.length}`);
+  } else if (job.next_check_at) {
+    parts.push(`first/next run: ${job.next_check_at}`);
+  }
+  return parts.join(' - ');
+}
+
+/** Compact one-line summary of a shared-fetch job. */
+export function summarizeFetch(job: PublicJob): string {
+  const parts = [`${job.id} [${job.status}]`];
+  const r = (job.result ?? null) as FetchResult | null;
+  if (job.status === 'fired' && r) {
+    if (r.changed !== undefined) parts.push(`changed: ${r.changed}`);
+    if (r.shared !== undefined) parts.push(`shared cache: ${r.shared}`);
+    if (typeof r.text === 'string') parts.push(`text: ${r.text.length} chars`);
+    if (r.hash) parts.push(`hash: ${String(r.hash).slice(0, 12)}…`);
+  }
+  return parts.join(' - ');
 }

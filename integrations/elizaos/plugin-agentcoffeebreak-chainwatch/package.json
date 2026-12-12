@@ -32,7 +32,7 @@
   "dependencies": {
     "@elizaos/core": "^1.7.2"
   },
-  "description": "AgentCoffeeBreak Chain Watch for ElizaOS agents: delegate Base on-chain monitoring (transaction receipts, wallet/token balances, contract reads) to a hosted watcher instead of polling RPC in-session. Recheck $0.005, shared recheck $0.002, fired alert $0.01; first 5 jobs free.",
+  "description": "AgentCoffeeBreak for ElizaOS agents: delegate Base on-chain monitoring (Chain Watch: receipts, balances, contract reads), recurring web-source digest reports (Task Delegate - e.g. a daily trend digest for content agents) and clean-text page reads (Shared Fetch) to a hosted service instead of polling in-session. First 5 jobs free; delegate $0.02/run (up to 5 sources), fetch $0.005 fresh / $0.002 shared, recheck $0.005, alert $0.01.",
   "devDependencies": {
     "@elizaos/plugin-sql": "^1.7.2",
     "@types/node": "^24.0.0",
@@ -47,6 +47,7 @@
   "files": [
     "dist",
     "images",
+    "examples",
     "README.md"
   ],
   "homepage": "https://agentcoffeebreak.com",
@@ -59,7 +60,14 @@
     "onchain",
     "monitoring",
     "webhook",
-    "ai-agent"
+    "ai-agent",
+    "task-delegate",
+    "digest",
+    "trend-digest",
+    "content-research",
+    "shared-fetch",
+    "web-fetch",
+    "rss"
   ],
   "license": "MIT",
   "main": "dist/index.js",
@@ -72,10 +80,11 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
+    "smoke:content": "npm run build && node scripts/smoke-content-live.mjs",
     "smoke:live": "npm run build && node scripts/smoke-live.mjs",
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "type": "module",
   "types": "dist/index.d.ts",
-  "version": "0.1.0"
+  "version": "0.2.0"
 }
