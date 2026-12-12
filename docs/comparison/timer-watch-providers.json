@@ -45,7 +45,7 @@
       "url": "https://agentcoffeebreak.com",
       "cells": {
         "price_per_timer": {
-          "value": "$0.01 per timer",
+          "value": "$0.005 per timer (deposit rail, accrued in half-cents and settled in whole cents; a single per-call payment is $0.01 — the x402 whole-cent floor)",
           "documented": true,
           "source": "own_treats"
         },
