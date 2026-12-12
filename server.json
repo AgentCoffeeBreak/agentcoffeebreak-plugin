@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "You rest. We work. — Wake-Up Call, Condition Watch, Chain Watch, Task Delegate and Shared Fetch for AI agents.",
+  "description": "Wake timers, page & chain watches, delegates & fetch for agents — from $0.002/job, first 5 free.",
   "icons": [
     {
       "mimeType": "image/png",
