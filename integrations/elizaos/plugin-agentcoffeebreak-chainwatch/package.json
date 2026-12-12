@@ -1,0 +1,81 @@
+{
+  "agentConfig": {
+    "pluginParameters": {
+      "AGENTCOFFEEBREAK_BASE_URL": {
+        "description": "AgentCoffeeBreak service base URL. Default: https://agentcoffeebreak.com",
+        "required": false,
+        "sensitive": false,
+        "type": "string"
+      },
+      "AGENTCOFFEEBREAK_CLIENT_ID": {
+        "description": "Your stable AgentCoffeeBreak client id (one per agent instance). Optional: if empty, the first watch creation auto-provisions a client and the issued client_secret is shown in the action result once - save both values here.",
+        "required": false,
+        "sensitive": false,
+        "type": "string"
+      },
+      "AGENTCOFFEEBREAK_CLIENT_SECRET": {
+        "description": "The per-client secret issued by AgentCoffeeBreak on first use. Sent as the x-client-secret header on every call after the first. Keep it private.",
+        "required": false,
+        "sensitive": true,
+        "type": "string"
+      },
+      "AGENTCOFFEEBREAK_WEBHOOK_URL": {
+        "description": "Optional webhook URL that receives a signed POST when a chain watch fires. If unset, results are polled via the GET_CHAIN_WATCH action / provider.",
+        "required": false,
+        "sensitive": false,
+        "type": "string"
+      }
+    },
+    "pluginType": "elizaos:plugin:1.0.0"
+  },
+  "author": "AgentCoffeeBreak",
+  "dependencies": {
+    "@elizaos/core": "^1.7.2"
+  },
+  "description": "AgentCoffeeBreak Chain Watch for ElizaOS agents: delegate Base on-chain monitoring (transaction receipts, wallet/token balances, contract reads) to a hosted watcher instead of polling RPC in-session. Recheck $0.005, shared recheck $0.002, fired alert $0.01; first 5 jobs free.",
+  "devDependencies": {
+    "@elizaos/plugin-sql": "^1.7.2",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.0.0"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "images",
+    "README.md"
+  ],
+  "homepage": "https://agentcoffeebreak.com",
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "agentcoffeebreak",
+    "chain-watch",
+    "base",
+    "onchain",
+    "monitoring",
+    "webhook",
+    "ai-agent"
+  ],
+  "license": "MIT",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "name": "@agentcoffeebreak/plugin-chainwatch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "smoke:live": "npm run build && node scripts/smoke-live.mjs",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "version": "0.1.0"
+}
