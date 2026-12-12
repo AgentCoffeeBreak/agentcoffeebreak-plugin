@@ -45,6 +45,13 @@ use `delegate.create` — never a timer you poll yourself.
   latest via `job.get`, the full history via `job.events`; with a
   `webhook_url` set, every report is also pushed. $0.02 per run (up to
   5 sources) + $0.005 per extra source; first 5 jobs free.
+- **Shared Fetch** (v0.10.0) — "Read the page, not the markup."
+  Fetch a public page once and read it as extracted clean text instead
+  of raw HTML (deterministic extraction, no LLM): the result is cached
+  in a cache shared across customers, so a fetch served from the cache
+  costs $0.002 instead of $0.005; pass `known_hash` (the sha256 of the
+  text you already hold) and an unchanged page returns no text at all.
+  Optional `render` renders JavaScript first. First 5 jobs free.
 - **Agent Inbox** — coming soon (Phase 2). Do not offer it yet.
 
 ## Tools (MCP, hosted)
@@ -72,6 +79,15 @@ use `delegate.create` — never a timer you poll yourself.
   now + interval), `report_template: "daily-digest-v1"`. The report is
   delivered on schedule whether or not any condition matched; a source
   whose fetch fails is noted in the report, not fatal.
+- `fetch.create` — `url` (public http(s) only, required), optional
+  `selector` (`#id`, `.class`, tag), `render` (render JavaScript first;
+  falls back to a plain fetch, noted in the result), `freshness_seconds`
+  (30–86400, default 300 — serve from the shared cache when fresher),
+  `known_hash` (sha256 of the text you already hold; an unchanged page
+  returns no text). The job completes on the next sweep (~60 s); read
+  the extracted text via `job.get`. Use this instead of fetching raw
+  HTML into your own context — raw HTML costs roughly 7x the input
+  tokens of the extracted text.
 - `job.get` — status, result, the full receipt object (`receipt_id`,
   `result_hash`, `signature`) and your per-job `webhook_secret` (owner
   only). This is how a task resumes — and how a polling client verifies
@@ -97,7 +113,7 @@ use `delegate.create` — never a timer you poll yourself.
 ## Your client identity — read this before your first create
 
 - Cold start with nothing: a create call (`timer.create`, `watch.create`,
-  `delegate.create`) with NO client id configured auto-provisions a fresh
+  `delegate.create`, `fetch.create`) with NO client id configured auto-provisions a fresh
   client and returns `client_id` + `client_secret` in the result
   (`bootstrapped: true`). Save both — without them you cannot read the
   job again. Bootstraps are capped per network per day; a

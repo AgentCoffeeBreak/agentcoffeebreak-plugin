@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "You rest. We work. — Wake-Up Call, Condition Watch, Chain Watch and Task Delegate for AI agents.",
+  "description": "You rest. We work. — Wake-Up Call, Condition Watch, Chain Watch, Task Delegate and Shared Fetch for AI agents.",
   "icons": [
     {
       "mimeType": "image/png",
@@ -23,6 +23,6 @@
     "url": "https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin"
   },
   "title": "AgentCoffeeBreak",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "websiteUrl": "https://agentcoffeebreak.com"
 }
