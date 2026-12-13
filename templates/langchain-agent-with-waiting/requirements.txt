@@ -1,0 +1,8 @@
+# AgentCoffeeBreak LangChain adapter (published on PyPI; this template is
+# pinned to the version it was tested with).
+langchain-agentcoffeebreak==0.1.1
+
+# Only needed for agent.py (the LLM demo). demo.py and smoke_test.py run
+# without them.
+langgraph>=0.2
+langchain-openai>=0.2
