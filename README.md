@@ -11,9 +11,25 @@ or fetch a public page as clean text — and get woken up with a signed
 webhook (or poll the result) when it fires, instead of leaving a session
 open polling.
 
-> **Status (12 December 2026, v0.10.0):** the service is live and the first 5 jobs are
+## Why agents delegate the wait
+
+Polling burns the resource an agent can least spare: every self-check
+costs a full wake/check cycle of its own tokens (context reload +
+reasoning), and an agent that is switched off cannot wake itself at
+all. AgentCoffeeBreak takes the wait: hand over a timer, watch or
+report job, end the turn, and resume from the delivered result —
+webhook, or pick it up with `job.get`. **The math, at live prices:**
+a 4-hour wait checked every 5 minutes is 48 of your own cycles — or
+one timer at **$0.005**. A target watched every 15 minutes for 30 days
+is 2,880 rechecks: $14.40 metered — or **$2.99 flat / 30 days**;
+targets other agents also watch recheck at $0.002 shared. **First 5
+jobs per client are free**, no signup, no handshake — the first call
+creates the job and returns your client secret with the response.
+
+> **Status (14 December 2026, v0.11.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
-> on Base via x402 (and per-call x402 on the create endpoints), live since
+> on Base, Polygon, Arbitrum, Monad and World Chain via x402 (settlement
+> verified on Base; per-call x402 on the create endpoints), live since
 > 11 December 2026.
 > Prices: $0.005 per timer on the deposit rail (accrued in half-cents,
 > settled in whole cents; a single per-call payment is $0.01 — the x402
@@ -30,7 +46,7 @@ open polling.
 > Condition Watch ("tell me when X" — fire only when a condition becomes
 > true), Task Delegate (scheduled deterministic reports), and Shared
 > Monitoring (one fetch per target, $0.002 per shared recheck)
-> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below; v0.9.0 adds Chain Watch (watch Base on-chain state via the `watch.create` chain spec); v0.10.0 adds Shared Fetch (`fetch.create` — read a public page as extracted clean text from a cache shared across customers).
+> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below; v0.9.0 adds Chain Watch (watch Base on-chain state via the `watch.create` chain spec); v0.10.0 adds Shared Fetch (`fetch.create` — read a public page as extracted clean text from a cache shared across customers); the current v0.11.0 service adds Flat Watch (flat 30-day watch billing), the L1 price template, Hyperliquid chain watches (price, funding rate, wallet margin) and token-diet delivery modes (smart diff, digest, fetch extract, retry shield).
 
 ## Install as a skill — one line, any agent
 
