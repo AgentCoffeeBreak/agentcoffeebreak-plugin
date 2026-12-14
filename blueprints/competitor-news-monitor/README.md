@@ -41,6 +41,12 @@ creates the jobs and delivers the summaries to you.
 
 ## Why not check the pages yourself?
 
+```python
+from langchain_agentcoffeebreak import AgentCoffeeBreak
+job = AgentCoffeeBreak(client_id="my-monitor-1").create_watch(url="https://example.com/pricing", interval_minutes=60)
+print(job["job"]["id"])  # first 5 jobs are free
+```
+
 Reading a page yourself costs input tokens every time — raw HTML is
 mostly markup (a third-party measurement on one Wikipedia article:
 221,622 raw tokens vs 30,988 as clean text — your pages differ, the
@@ -50,6 +56,11 @@ delegates it: watches recheck at **$0.005** ($0.002 shared), a page
 watched every 15 minutes for 30 days costs $14.40 metered — or
 **$2.99 flat / 30 days** — and the digest run that reads the sources
 for you costs **$0.02** flat. First 5 jobs are free.
+
+**Part of [AgentCoffeeBreak](https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin)** —
+all templates & blueprints live in the main repo · adapter package:
+[langchain-agentcoffeebreak](https://pypi.org/project/langchain-agentcoffeebreak/) ·
+service: [agentcoffeebreak.com](https://agentcoffeebreak.com)
 
 ## Quickstart
 
