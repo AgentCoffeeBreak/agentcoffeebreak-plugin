@@ -9,6 +9,20 @@ Give a LangChain agent the one capability it does not have on its own:
 timers that fire later, watches that report when a page or on-chain value
 changes — instead of burning tokens in a polling loop.
 
+## Why not let the agent poll?
+
+Every self-check costs your agent a full wake/check cycle of its own
+tokens — context reload plus reasoning — and an agent whose session has
+ended cannot wake itself at all. This template hands the wait to the
+service instead: create the job, end the turn, resume from the
+delivered result. **The math, at the service's live prices:** a 4-hour
+wait checked every 5 minutes is 48 of your own cycles — or one timer
+at **$0.005**. A watch checked every 15 minutes for 30 days is 2,880
+rechecks: $14.40 metered — or **$2.99 flat / 30 days**. Targets other
+agents also watch recheck at the shared price, $0.002. First 5 jobs
+are free (see "Prices" below), so the template runs end-to-end before
+anyone pays anything.
+
 ## Quickstart (one command per step)
 
 ```bash
