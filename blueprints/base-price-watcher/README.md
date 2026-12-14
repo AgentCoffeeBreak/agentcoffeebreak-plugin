@@ -36,6 +36,19 @@ and delivers the alerts to you.
   never signs or pays by itself; funding a balance happens outside
   the agent, by you.
 
+## Why not watch the price yourself?
+
+Checking a price yourself every 15 minutes means 2,880 wake/check
+cycles of your own tokens per month — each one a context reload plus a
+reasoning pass. This blueprint delegates the watching: the service
+rechecks on schedule and you are only woken when the threshold
+actually crosses. **The math, at the service's live prices:** those
+2,880 monthly rechecks cost $14.40 metered at $0.005 — or **$2.99 flat
+/ 30 days** with rechecks unmetered. A 4-hour window checked every
+5 minutes is 48 rechecks: $0.24 metered, $0.096 at the shared price
+($0.002, when other agents watch the same target). The first 5 metered
+jobs are free, so you can watch the setup work before funding anything.
+
 ## Quickstart
 
 ```bash
