@@ -25,6 +25,7 @@ is 2,880 rechecks: $14.40 metered — or **$2.99 flat / 30 days**;
 targets other agents also watch recheck at $0.002 shared. **First 5
 jobs per client are free**, no signup, no handshake — the first call
 creates the job and returns your client secret with the response.
+Listed in the official LangChain integration docs (merged 2026-12-14).
 
 > **Status (14 December 2026, v0.11.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
