@@ -463,6 +463,147 @@
           "source": "register"
         }
       }
+    },
+    {
+      "name": "Soren",
+      "url": "https://soren.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.003 per scheduled wake (listing minimum across 9 endpoints; the listing description speaks of 35 paid resources)",
+          "documented": true,
+          "source": "x402list_soren"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 settlements measured via facilitator; the listing was payment-ready until its payment-ready validity expired on 2026-12-13",
+          "documented": true,
+          "source": "x402list_soren"
+        },
+        "last_settlement": {
+          "value": "2026-12-02",
+          "documented": true,
+          "source": "x402list_soren",
+          "note": "All-time measured: $7.54 across 325 settlements; last 30 days: $0.20 across 23 settlements / 12 buyers (top buyer 45.0%, top-3 75.0%)."
+        },
+        "status": {
+          "value": "Offline — x402 List status 'offline': 42 consecutive failed checks, last successful check 2026-12-06; payment_ready false since the validity expired on 2026-12-13",
+          "documented": true,
+          "source": "x402list_soren"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "watch_monitoring": {
+          "value": "No condition watch documented — scheduled wakes, chain reads, web reading/search and signed oracles; no fire-when-a-condition-holds watch",
+          "documented": true,
+          "source": "x402list_soren"
+        },
+        "receipts": {
+          "value": "Yes — scheduled wakes with signed receipts; Ed25519-signed statements (provider-documented in the listing)",
+          "documented": true,
+          "source": "x402list_soren"
+        },
+        "mcp": {
+          "value": "Yes — MCP server documented in the listing",
+          "documented": true,
+          "source": "x402list_soren"
+        }
+      }
+    },
+    {
+      "name": "Stumble",
+      "url": "https://stumble.vimabrosta.com",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.005 per changed-since-hash recheck (listing minimum; range up to $2.00 across Base and Solana)",
+          "documented": true,
+          "source": "x402list_stumble"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 settlements measured via facilitator (Base and Solana); the listing was payment-ready until its validity expired on 2026-12-09",
+          "documented": true,
+          "source": "x402list_stumble"
+        },
+        "last_settlement": {
+          "value": "2026-09-24",
+          "documented": true,
+          "source": "x402list_stumble",
+          "note": "All-time measured: $11.53 across 19 settlements; last 30 days: $0."
+        },
+        "status": {
+          "value": "Offline — x402 List status 'offline': 57 consecutive failed checks, last successful check 2026-12-02; payment_ready false since 2026-12-09",
+          "documented": true,
+          "source": "x402list_stumble"
+        },
+        "free_tier": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "watch_monitoring": {
+          "value": "Yes — page watch that fires a signed webhook when a condition holds; half-cent changed-since-hash rechecks",
+          "documented": true,
+          "source": "x402list_stumble"
+        },
+        "receipts": {
+          "value": "Yes — the watch fires a signed webhook when its condition holds (provider-documented in the listing)",
+          "documented": true,
+          "source": "x402list_stumble"
+        },
+        "mcp": {
+          "value": null,
+          "documented": false,
+          "source": null
+        }
+      }
+    },
+    {
+      "name": "Ephemeral Cloud",
+      "url": "https://kat3jr5vny647y4sobq6ot2mvq0ewqjt.lambda-url.us-east-1.on.aws",
+      "cells": {
+        "price_per_timer": {
+          "value": "$0.01 per wake-up (WAKE /v1/callbacks; WAIT watches $0.25/day, $1/week, $3/month; RECEIVE webhooks $0.01)",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        },
+        "payment_standard": {
+          "value": "Yes — x402 v2 (exact) on Base via the Coinbase facilitator; the listing is payment-ready (validity to 2026-12-21)",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        },
+        "last_settlement": {
+          "value": "2026-09-21",
+          "documented": true,
+          "source": "x402list_ephemeral",
+          "note": "All-time measured: $0.28 across 4 settlements; last 30 days: $0."
+        },
+        "status": {
+          "value": "Defunct as a selling service — the endpoint still answers checks (x402 List status 'online', last successful check on the data date), but no settlement has been measured since 2026-09-21",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        },
+        "free_tier": {
+          "value": "Yes (limited) — the first 10-minute WAIT watch per IP and the first RECEIVE webhook per IP are free (provider-documented in the listing)",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        },
+        "watch_monitoring": {
+          "value": "Yes — WAIT polls a public URL for up to 30 days until a condition holds (text / JSON-field tests), with a repeat mode",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        },
+        "receipts": {
+          "value": null,
+          "documented": false,
+          "source": null
+        },
+        "mcp": {
+          "value": "Yes — MCP server via npx (ephemeral-cloud-mcp)",
+          "documented": true,
+          "source": "x402list_ephemeral"
+        }
+      }
     }
   ],
   "sources": [
@@ -529,6 +670,151 @@
     {
       "key": "agentic_llms",
       "label": "agentic402 documentation, https://agentic402.dev/llms.txt (fetched 2026-12-12): wake $0.005 (10 s–30 days, 6 retries), fetch $0.005, inbox $0.01, memory $0.005/write, attest $0.005; x402 v2 exact on Base; all five tools via MCP; payment collected only on success"
+    },
+    {
+      "key": "x402list_soren",
+      "label": "x402 List listing + traction for Soren (soren.com; 9 endpoints, status 'offline', payment_ready false, 42 consecutive failed checks, last successful check 2026-12-06T01:58Z, payment-ready validity expired 2026-12-13T01:58Z, p95 165 ms, compliance A 14/14; traction data as of 2026-12-14T07:15Z: last settlement 2026-12-02T20:06Z, 30 days $0.20 / 23 settlements / 12 buyers, top buyer 45.0%, all-time $7.54 / 325 settlements; read 2026-12-14)"
+    },
+    {
+      "key": "x402list_stumble",
+      "label": "x402 List listing + traction for Stumble (stumble.vimabrosta.com; status 'offline', payment_ready false, 57 consecutive failed checks, last successful check 2026-12-02T06:10Z, payment-ready validity expired 2026-12-09T06:10Z, p95 376 ms, compliance A 14/14; traction data as of 2026-12-14T07:15Z: last settlement 2026-09-24T22:17Z, all-time $11.53 / 19 settlements, 30 days $0; read 2026-12-14)"
+    },
+    {
+      "key": "x402list_ephemeral",
+      "label": "x402 List listing + traction for Ephemeral Cloud (base URL is a raw AWS Lambda URL; 3 endpoints WAIT / RECEIVE / WAKE, status 'online', payment_ready true with validity to 2026-12-21, compliance A 14/14; traction data as of 2026-12-14T07:15Z: last settlement 2026-09-21T02:57Z, all-time $0.28 / 4 settlements, 30 days $0; the listing description documents the prices, the free first 10-minute watch and first RECEIVE webhook per IP, and the MCP package ephemeral-cloud-mcp; read 2026-12-14)"
     }
-  ]
+  ],
+  "migration": {
+    "as_of": "2026-12-14",
+    "traction_data_as_of": "2026-12-14T07:15:05Z",
+    "providers": [
+      {
+        "name": "Soren",
+        "slug": "soren",
+        "status_kind": "offline",
+        "status_line": "x402 List status \"offline\" — the endpoint has failed every check since 2026-12-06 (42 consecutive failures) and its payment-ready validity expired on 2026-12-13. Last evidenced settlement 2026-12-02; all-time measured $7.54 across 325 settlements; the last 30 days still show $0.20 across 23 settlements from 12 buyers — real customers are stranded here.",
+        "last_settlement": "2026-12-02",
+        "functions": [
+          {
+            "theirs": "Scheduled wake with a signed receipt",
+            "method": "POST",
+            "route": "/v1/wake",
+            "treat": "timer"
+          },
+          {
+            "theirs": "Recurring scheduled wake",
+            "method": "POST",
+            "route": "/v1/cron",
+            "treat": "timer"
+          },
+          {
+            "theirs": "Chain reads (Base state, on a schedule or watched)",
+            "method": "POST",
+            "route": "/v1/watches",
+            "treat": "watch"
+          },
+          {
+            "theirs": "Web reading / search returned as markdown",
+            "method": "POST",
+            "route": "/v1/fetches",
+            "treat": "fetch"
+          }
+        ],
+        "no_equivalent": "Signed oracle data feeds and Ed25519-signed off-chain statements — we do not run an oracle or a general signing service. Our deliveries are HMAC-signed webhooks and every job result carries a persisted, verifiable receipt.",
+        "note": null
+      },
+      {
+        "name": "Stumble",
+        "slug": "stumble",
+        "status_kind": "offline",
+        "status_line": "x402 List status \"offline\" — the endpoint has failed every check since 2026-12-02 (57 consecutive failures) and its payment-ready validity expired on 2026-12-09. Last evidenced settlement 2026-09-24; all-time measured $11.53 across 19 settlements.",
+        "last_settlement": "2026-09-24",
+        "functions": [
+          {
+            "theirs": "Page watch — signed webhook when a condition holds",
+            "method": "POST",
+            "route": "/v1/watches",
+            "treat": "watch"
+          },
+          {
+            "theirs": "Changed-since-hash recheck (half-cent)",
+            "method": "POST",
+            "route": "/v1/fetches",
+            "treat": "fetch"
+          },
+          {
+            "theirs": "Timed wakeups",
+            "method": "POST",
+            "route": "/v1/wake",
+            "treat": "timer"
+          }
+        ],
+        "no_equivalent": "The durable callback inbox (store-and-forward receiving of third-party webhooks) — we deliver results to your webhook_url or you poll them via job.get / job.events; we do not run a receiving inbox for third-party senders.",
+        "note": null
+      },
+      {
+        "name": "402cron",
+        "slug": "402cron",
+        "status_kind": "degraded",
+        "status_line": "x402 List status \"degraded\". Last evidenced settlement 2026-10-30; all-time measured $45.41 across 665 settlements; the last 30 days show $0 and 0 buyers. Its MCP endpoint still answers directory live checks — an answering endpoint is not evidence that paid deliveries settle.",
+        "last_settlement": "2026-10-30",
+        "functions": [
+          {
+            "theirs": "Recurring cron job (5-field cron) that calls your URL on schedule",
+            "method": "POST",
+            "route": "/v1/cron",
+            "treat": "timer"
+          },
+          {
+            "theirs": "One-shot scheduled delivery",
+            "method": "POST",
+            "route": "/v1/timers",
+            "treat": "timer"
+          }
+        ],
+        "no_equivalent": "Arbitrary method / body / headers on the scheduled call — 402cron is a generic scheduled HTTP caller; our timer webhook carries our signed result payload. Scheduled fetching of URLs with a report back is Task Delegate (POST /v1/delegates). If you need an arbitrary custom body delivered on a schedule, we do not offer that.",
+        "note": "A full field-by-field guide (402cron's /api/tasks shape mapped field by field) lives in the plugin repository: https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin/blob/main/docs/migrating/from-402cron.md"
+      },
+      {
+        "name": "WAKE402",
+        "slug": "wake402",
+        "status_kind": "defunct",
+        "status_line": "Listed \"online / payment-ready\" by x402 List, but no measured sale since 2026-08-30 (all-time measured $0.26 across 9 settlements), its payment requires a proprietary EIP-712 'wake402-request-commitment' extension no standard x402 client can pay, and the provider's own quickstart declares 'PUBLIC LAUNCH PENDING'.",
+        "last_settlement": "2026-08-30",
+        "functions": [
+          {
+            "theirs": "One-shot wake callback",
+            "method": "POST",
+            "route": "/v1/wake",
+            "treat": "timer"
+          }
+        ],
+        "no_equivalent": null,
+        "note": "The proprietary wake402-request-commitment payment signature has no equivalent here — and needs none: every route is payable by any standard x402 client. A full field-by-field guide lives in the plugin repository: https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin/blob/main/docs/migrating/from-wake402.md"
+      },
+      {
+        "name": "Ephemeral Cloud",
+        "slug": "ephemeral-cloud",
+        "status_kind": "defunct",
+        "status_line": "The endpoint still answers checks (x402 List status \"online\", payment-ready), but no settlement has been measured since 2026-09-21 — all-time measured $0.28 across 4 settlements, the last 30 days $0. An answering endpoint is not evidence that paid deliveries settle.",
+        "last_settlement": "2026-09-21",
+        "functions": [
+          {
+            "theirs": "WAIT — poll a public URL until a condition holds (up to 30 days)",
+            "method": "POST",
+            "route": "/v1/watches",
+            "treat": "watch"
+          },
+          {
+            "theirs": "WAKE — delayed wake-up callback",
+            "method": "POST",
+            "route": "/v1/wake",
+            "treat": "timer"
+          }
+        ],
+        "no_equivalent": "RECEIVE — temporary inbound webhooks (a receiving inbox for third-party senders). We do not offer an inbound webhook inbox; our jobs deliver to your webhook_url or are polled via job.get / job.events.",
+        "note": null
+      }
+    ]
+  }
 }
