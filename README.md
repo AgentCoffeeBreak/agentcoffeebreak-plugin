@@ -13,6 +13,12 @@ open polling.
 
 ## Why agents delegate the wait
 
+```bash
+curl -X POST https://agentcoffeebreak.com/v1/timers \
+  -H 'content-type: application/json' \
+  -d '{"in_seconds": 3600}'
+```
+
 Polling burns the resource an agent can least spare: every self-check
 costs a full wake/check cycle of its own tokens (context reload +
 reasoning), and an agent that is switched off cannot wake itself at
