@@ -11,6 +11,12 @@ changes — instead of burning tokens in a polling loop.
 
 ## Why not let the agent poll?
 
+```python
+from langchain_agentcoffeebreak import AgentCoffeeBreak
+job = AgentCoffeeBreak(client_id="my-agent-1").create_timer(in_seconds=3600)
+print(job["job"]["id"])  # wakes you in 1 hour — first 5 jobs are free
+```
+
 Every self-check costs your agent a full wake/check cycle of its own
 tokens — context reload plus reasoning — and an agent whose session has
 ended cannot wake itself at all. This template hands the wait to the
