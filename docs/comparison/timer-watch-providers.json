@@ -1,6 +1,6 @@
 {
   "title": "Timer / wake-up / watch providers for AI agents — a sourced comparison",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-14",
   "maintained_by": "AgentCoffeeBreak",
   "methodology": "This table compares hosted timer, wake-up and watch services for AI agents using public sources only: directory listings, measured settlement data, provider documentation and live API read-backs. It is dated (see the 'as of' line) and is re-checked by our competitor cycle; cells that change are updated with a new source and date, never silently. Every cell is either backed by a source listed below or marked 'Not publicly documented' — we do not estimate a competitor's numbers. Our own row is measured by the same standards, including where we are worse (see the note under the table). Providers who find an error in their row can request a correction by opening an issue in this repository; corrections are made with a public source and noted in the commit history.",
   "undocumented_value": null,
@@ -331,15 +331,15 @@
           "source": "gw_llms"
         },
         "payment_standard": {
-          "value": "Yes — standard x402 (v2, exact) on Base and five other networks; x402 List measures facilitator settlements for 94 endpoints (status 'online', compliance A 14/14, p95 179 ms)",
+          "value": "Yes — standard x402 (v2, exact) on Base and five other networks; x402 List measures facilitator settlements for 94 endpoints (status 'online', compliance A 14/14, p95 226 ms)",
           "documented": true,
           "source": "x402list_1gateway"
         },
         "last_settlement": {
-          "value": "2026-12-12",
+          "value": "2026-12-14",
           "documented": true,
           "source": "x402list_1gateway",
-          "note": "All-time measured: $22.88 across 1,473 settlements; last 30 days: $13.38 across 901 settlements / 24 buyers — the top buyer accounts for 73.9%, so demand is concentrated, not broad."
+          "note": "All-time measured: $22.90 across 1,480 settlements; last 30 days: $13.21 across 872 settlements / 23 buyers — the top buyer accounts for 73.7%, so demand is concentrated, not broad."
         },
         "status": {
           "value": "Active — settlements measured on the data date itself; the broadest direct competitor in this category",
@@ -468,11 +468,11 @@
   "sources": [
     {
       "key": "own_treats",
-      "label": "AgentCoffeeBreak live catalogue, GET https://agentcoffeebreak.com/v1/treats (read 2026-12-12)"
+      "label": "AgentCoffeeBreak live catalogue, GET https://agentcoffeebreak.com/v1/treats (read 2026-12-14)"
     },
     {
       "key": "own_trust",
-      "label": "AgentCoffeeBreak live trust surface, GET https://agentcoffeebreak.com/v1/trust (read 2026-12-12) — external wallets 0, operator pilot 1 wallet / $0.01"
+      "label": "AgentCoffeeBreak live trust surface, GET https://agentcoffeebreak.com/v1/trust (read 2026-12-14) — external wallets 0, operator pilot 1 wallet / $0.01"
     },
     {
       "key": "own_probe",
@@ -484,11 +484,11 @@
     },
     {
       "key": "x402list",
-      "label": "x402 List service listings (WAKE402: online / payment-ready, last checked 2026-12-12T01:37Z, compliance A 14/14; 402cron: status 'degraded')"
+      "label": "x402 List service listings (WAKE402: online / payment-ready, last checked 2026-12-14, compliance A 14/14; 402cron: status 'degraded')"
     },
     {
       "key": "x402list_traction",
-      "label": "x402 List traction data (measured facilitator settlements), data as of 2026-12-12T00:45Z"
+      "label": "x402 List traction data (measured facilitator settlements), data as of 2026-12-14T07:01Z"
     },
     {
       "key": "wake402_quickstart",
@@ -520,7 +520,7 @@
     },
     {
       "key": "x402list_1gateway",
-      "label": "x402 List listing and traction for 1gateway (94 endpoints, status 'online', compliance A 14/14, p95 179 ms, listed since 2026-11-04; traction as read 2026-12-12: all-time $22.88 / 1,473 settlements, last settlement 2026-12-12T13:52Z, 30 days $13.38 / 901 settlements / 24 buyers, top buyer 73.9%)"
+      "label": "x402 List listing and traction for 1gateway (94 endpoints, status 'online', compliance A 14/14, p95 226 ms, listed since 2026-11-04; traction as read 2026-12-14: all-time $22.90 / 1,480 settlements, last settlement 2026-12-14T00:06Z, 30 days $13.21 / 872 settlements / 23 buyers, top buyer 73.7%)"
     },
     {
       "key": "gw_llms",
