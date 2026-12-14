@@ -39,6 +39,18 @@ creates the jobs and delivers the summaries to you.
   never signs or pays by itself; funding a balance happens outside
   the agent, by you.
 
+## Why not check the pages yourself?
+
+Reading a page yourself costs input tokens every time — raw HTML is
+mostly markup (a third-party measurement on one Wikipedia article:
+221,622 raw tokens vs 30,988 as clean text — your pages differ, the
+shape does not). Checking a list of pages every morning, yourself, is
+that cost multiplied by every page and every day. This blueprint
+delegates it: watches recheck at **$0.005** ($0.002 shared), a page
+watched every 15 minutes for 30 days costs $14.40 metered — or
+**$2.99 flat / 30 days** — and the digest run that reads the sources
+for you costs **$0.02** flat. First 5 jobs are free.
+
 ## Quickstart
 
 ```bash
