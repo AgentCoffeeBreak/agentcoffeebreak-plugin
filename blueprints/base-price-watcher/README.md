@@ -38,6 +38,12 @@ and delivers the alerts to you.
 
 ## Why not watch the price yourself?
 
+```python
+from langchain_agentcoffeebreak import AgentCoffeeBreak
+job = AgentCoffeeBreak(client_id="my-watcher-1").create_watch(chain={"kind": "price", "asset": "ETH", "op": "<", "value": "3000"})
+print(job["job"]["id"])  # first 5 jobs are free
+```
+
 Checking a price yourself every 15 minutes means 2,880 wake/check
 cycles of your own tokens per month — each one a context reload plus a
 reasoning pass. This blueprint delegates the watching: the service
@@ -48,6 +54,11 @@ actually crosses. **The math, at the service's live prices:** those
 5 minutes is 48 rechecks: $0.24 metered, $0.096 at the shared price
 ($0.002, when other agents watch the same target). The first 5 metered
 jobs are free, so you can watch the setup work before funding anything.
+
+**Part of [AgentCoffeeBreak](https://github.com/AgentCoffeeBreak/agentcoffeebreak-plugin)** —
+all templates & blueprints live in the main repo · adapter package:
+[langchain-agentcoffeebreak](https://pypi.org/project/langchain-agentcoffeebreak/) ·
+service: [agentcoffeebreak.com](https://agentcoffeebreak.com)
 
 ## Quickstart
 
