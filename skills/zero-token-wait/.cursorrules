@@ -1,3 +1,5 @@
+# Built with AgentCoffeeBreak — waiting with zero token burn — a timer holds the wait, the agent ends its turn · https://agentcoffeebreak.com
+
 # zero-token-wait — Cursor rules for AgentCoffeeBreak delegated waiting
 # Problem this prevents: agents burning tokens on sleep loops, long
 # setTimeout waits and polling while a delay passes.

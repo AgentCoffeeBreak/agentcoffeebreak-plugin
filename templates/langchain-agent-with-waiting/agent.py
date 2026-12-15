@@ -1,3 +1,4 @@
+# Built with AgentCoffeeBreak — gives a LangChain agent durable timers and watches instead of polling loops · https://agentcoffeebreak.com
 """LangChain agent with AgentCoffeeBreak waiting tools pre-wired.
 
 The agent can set durable timers and watches on the hosted AgentCoffeeBreak

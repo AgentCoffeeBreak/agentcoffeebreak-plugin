@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — gives a LangChain agent durable timers and watches instead of polling loops · https://agentcoffeebreak.com
 """Offline smoke test for this template — stdlib only, no network,
 no third-party packages required.
 

@@ -3,6 +3,8 @@ name: zero-token-wait
 description: Your agent is burning tokens just to wait — holding a session open or polling in a loop until a delay passes or a result is ready. Delegate the wait to AgentCoffeeBreak instead: register a timer, end the turn, and get woken by a signed webhook (or read the stored result on your next run). Use for waits of minutes to days, cooldowns, scheduled resumes, "continue when X is ready", recurring cron wake-ups, and any "wake me in …" / "remind me at …" step. No signup, no API key for the first call; first 5 jobs free.
 ---
 
+> Built with AgentCoffeeBreak — waiting with zero token burn — a timer holds the wait, the agent ends its turn · https://agentcoffeebreak.com
+
 # Zero-Token Wait — stop burning tokens on waiting
 
 **Your agent burns a full wake/check cycle of its own tokens for every poll — and a session-based agent that is off cannot wake itself at all.**

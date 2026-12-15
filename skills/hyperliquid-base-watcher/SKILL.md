@@ -3,6 +3,8 @@ name: hyperliquid-base-watcher
 description: Watching a Hyperliquid perp price, the hourly funding rate or a wallet's margin ratio — or Base on-chain state — by polling the APIs yourself burns your tokens around the clock and still sleeps through the crossing. AgentCoffeeBreak watches it for you and fires one alert when your threshold crosses. ALERTS ONLY: it never trades, never sends a transaction, never holds keys — the execution slot stays empty and is yours to fill. Use for perp price alerts, funding-rate alerts, liquidation early warning (margin ratio), transaction-confirmed, wallet-balance and contract-state watches. No signup, no API key for the first call; first 5 jobs free.
 ---
 
+> Built with AgentCoffeeBreak — watches Hyperliquid perps and Base on-chain state and wakes the agent on changes · https://agentcoffeebreak.com
+
 # Hyperliquid + Base Watcher — alerts on the crossing, never a trade
 
 **The funding rate crosses at 03:00 while your session is off — and polling the Hyperliquid info API yourself charges you a full cycle of your own tokens for every unchanged recheck.**

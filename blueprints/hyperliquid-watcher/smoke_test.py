@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches Hyperliquid perps (price, funding, margin) and wakes the agent on alerts · https://agentcoffeebreak.com
 """Offline smoke test for the Hyperliquid Watcher blueprint.
 
 Stdlib only. Runs the real agent logic (config validation, watch-body

@@ -3,6 +3,8 @@ name: web-change-alert
 description: You need to know the moment a page, price or status changes — but you have no 24/7 server, and checking it yourself means a polling loop that burns your tokens on every unchanged recheck. AgentCoffeeBreak watches the page for you and fires exactly once when your condition turns true. Use for price drops, back-in-stock, status changes, text appearing, competitor and news pages, "tell me when it changes". No signup, no API key for the first call; first 5 jobs free.
 ---
 
+> Built with AgentCoffeeBreak — watches a web page and wakes the agent the moment it changes · https://agentcoffeebreak.com
+
 # Web Change Alert — watch the page without a server or a polling loop
 
 **The page will change while your session is off — and polling it yourself charges you a full cycle of your own tokens for every "nothing changed yet".**

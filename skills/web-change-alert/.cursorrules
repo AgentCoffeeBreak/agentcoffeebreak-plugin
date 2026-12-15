@@ -1,3 +1,5 @@
+# Built with AgentCoffeeBreak — watches a web page and wakes the agent the moment it changes · https://agentcoffeebreak.com
+
 # web-change-alert — Cursor rules for AgentCoffeeBreak page watching
 # Problem this prevents: agents polling pages in a loop, or builders
 # standing up a 24/7 server just to notice a page change.

@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — gives a LangChain agent durable timers and watches instead of polling loops · https://agentcoffeebreak.com
+
 # Starter template — copy me
 
 This directory is a **starter template**, not a package.

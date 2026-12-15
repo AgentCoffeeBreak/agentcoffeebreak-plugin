@@ -1,3 +1,5 @@
+# Built with AgentCoffeeBreak — watches Hyperliquid perps and Base on-chain state and wakes the agent on changes · https://agentcoffeebreak.com
+
 # hyperliquid-base-watcher — Cursor rules for AgentCoffeeBreak chain watching
 # Problem this prevents: agents polling the Hyperliquid info API or a
 # Base RPC endpoint in a loop to catch a price/funding/margin/state

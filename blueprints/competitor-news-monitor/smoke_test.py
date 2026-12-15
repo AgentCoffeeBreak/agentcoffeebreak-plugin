@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches web pages and feeds for changes and wakes the agent with the diff · https://agentcoffeebreak.com
 """Offline smoke test for this blueprint — stdlib only, no network,
 no third-party packages required.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches web pages and feeds for changes and wakes the agent with the diff · https://agentcoffeebreak.com
 """Competitor & News Monitor — a complete, runnable page-monitoring agent.
 
 What it does: it registers AgentCoffeeBreak watches on a list of web

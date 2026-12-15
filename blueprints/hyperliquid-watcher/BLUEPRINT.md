@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches Hyperliquid perps (price, funding, margin) and wakes the agent on alerts · https://agentcoffeebreak.com
+
 # Blueprint — a complete agent, copy and run
 
 This directory is a **complete, runnable agent**, not a package and not

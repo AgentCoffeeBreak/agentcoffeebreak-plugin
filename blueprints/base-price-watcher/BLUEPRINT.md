@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches a Base token price and wakes the agent on threshold alerts · https://agentcoffeebreak.com
+
 # Blueprint — a complete agent, copy and run
 
 This directory is a **complete, runnable agent**, not a package and not

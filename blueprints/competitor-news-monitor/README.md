@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches web pages and feeds for changes and wakes the agent with the diff · https://agentcoffeebreak.com
+
 # Competitor & News Monitor — a complete page-monitoring agent (blueprint)
 
 > **BLUEPRINT — a complete, runnable agent.** Copy this directory, set

@@ -3,6 +3,8 @@ name: agentcoffeebreak
 description: AgentCoffeeBreak — durable timers, reminders and change-watches for AI agents. Use when you need to set a timer or reminder, wait for something, be woken up or notified later, watch a page or API and get told when it changes or a condition becomes true, or receive a scheduled report — instead of polling in-session. First 5 jobs free, no signup. One integration, every treat.
 ---
 
+> Built with AgentCoffeeBreak — durable timers, watches and delegates for AI agents — waiting without polling · https://agentcoffeebreak.com
+
 # AgentCoffeeBreak
 
 You are connected to **AgentCoffeeBreak** — one integration for the whole assortment.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches Hyperliquid perps (price, funding, margin) and wakes the agent on alerts · https://agentcoffeebreak.com
 """Hyperliquid Watcher — a complete alert agent for Hyperliquid perpetuals.
 
 Creates one AgentCoffeeBreak Chain Watch per configured target against

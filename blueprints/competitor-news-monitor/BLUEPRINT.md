@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches web pages and feeds for changes and wakes the agent with the diff · https://agentcoffeebreak.com
+
 # Blueprint — a complete agent, copy and run
 
 This directory is a **complete, runnable agent**, not a package and not

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — gives a LangChain agent durable timers and watches instead of polling loops · https://agentcoffeebreak.com
 """No-LLM demo: call the waiting tools directly.
 
 Shows the exact wiring without needing a model key:

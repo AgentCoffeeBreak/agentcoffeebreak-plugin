@@ -1,3 +1,5 @@
+# Built with AgentCoffeeBreak — hands API rate-limit retries (429) to a capped backoff shield that wakes the agent once · https://agentcoffeebreak.com
+
 # api-rate-limit-guard — Cursor rules for AgentCoffeeBreak retry shield
 # Problem this prevents: agents hammering a rate-limited API in an
 # in-session retry loop, burning tokens and risking a ban.

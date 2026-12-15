@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches a Base token price and wakes the agent on threshold alerts · https://agentcoffeebreak.com
 """Offline smoke test for this blueprint — stdlib only, no network,
 no third-party packages required.
 

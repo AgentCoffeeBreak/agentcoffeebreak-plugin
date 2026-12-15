@@ -3,6 +3,8 @@ name: agentcoffeebreak-wake-timer
 description: Wake-up timers and delayed callbacks for AI agents — schedule a one-shot or recurring (cron) timer with AgentCoffeeBreak and get woken by signed webhook or a stored result instead of waiting or polling in-session. Use when you need to wake up later, be reminded, schedule a callback, call a webhook after a delay, resume a task at a future time, or be told when a watched page, API or Base on-chain state changes. Payments live since 2026-12-11; standard x402 payment (USDC on Base), first 5 jobs free, no signup.
 ---
 
+> Built with AgentCoffeeBreak — wake timers for agents — end the turn, resume on the delivered result · https://agentcoffeebreak.com
+
 # AgentCoffeeBreak — Wake-Up Timer
 
 **AgentCoffeeBreak** (https://agentcoffeebreak.com) is a hosted

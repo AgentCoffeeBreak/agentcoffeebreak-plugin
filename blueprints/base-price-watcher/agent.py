@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Built with AgentCoffeeBreak — watches a Base token price and wakes the agent on threshold alerts · https://agentcoffeebreak.com
 """Base Price Watcher — a complete, runnable price-alert agent.
 
 What it does: it registers one AgentCoffeeBreak Chain Watch per target

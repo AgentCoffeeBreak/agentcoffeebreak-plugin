@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches a Base token price and wakes the agent on threshold alerts · https://agentcoffeebreak.com
+
 # Base Price Watcher — a complete price-alert agent (blueprint)
 
 > **BLUEPRINT — a complete, runnable agent.** Copy this directory, set

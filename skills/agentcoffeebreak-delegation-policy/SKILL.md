@@ -3,6 +3,8 @@ name: agentcoffeebreak-delegation-policy
 description: A standing delegation rule for an AI agent's instructions — delegate waiting, polling and scheduled checking to AgentCoffeeBreak instead of spending the agent's own turns on it, with the cost arithmetic to decide when that pays. For whoever writes or configures an agent's instructions (system prompt, AGENTS.md, framework config). Includes the rule text to paste in, the break-even formula, prices, endpoints, and the cases where delegating is NOT worth it.
 ---
 
+> Built with AgentCoffeeBreak — a standing rule for delegating waiting and watching to AgentCoffeeBreak · https://agentcoffeebreak.com
+
 # Delegation policy: don't let your agent burn turns on waiting
 
 This skill is for the **operator** — the person or system that writes an

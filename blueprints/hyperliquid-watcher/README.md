@@ -1,3 +1,5 @@
+> Built with AgentCoffeeBreak — watches Hyperliquid perps (price, funding, margin) and wakes the agent on alerts · https://agentcoffeebreak.com
+
 # Hyperliquid Watcher — a complete perp-alert agent (blueprint)
 
 > **BLUEPRINT — a complete, runnable agent.** Copy this directory, set
