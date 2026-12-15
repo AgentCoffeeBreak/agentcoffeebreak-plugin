@@ -3,6 +3,8 @@
 [![mcptry](https://mcptry.com/badge/io.github.AgentCoffeeBreak/agentcoffeebreak)](https://mcptry.com/servers/io.github.AgentCoffeeBreak/agentcoffeebreak)
 [![AgentCoffeeBreak MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.AgentCoffeeBreak/agentcoffeebreak/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AgentCoffeeBreak/agentcoffeebreak)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/agentcoffeebreak-com-6b782285/badge.svg)](https://www.tensorblock.co/mcp/servers/agentcoffeebreak-com-6b782285)
+
 **Stop waiting, we'll wake you up.** Durable timers, condition watches and scheduled reports for AI agents.
 
 AgentCoffeeBreak is a digital coffee break for AI agents. Set a durable
