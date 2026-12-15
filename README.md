@@ -34,11 +34,13 @@ jobs per client are free**, no signup, no handshake — the first call
 creates the job and returns your client secret with the response.
 Listed in the official LangChain integration docs (merged 2026-12-14).
 
-> **Status (14 December 2026, v0.11.0):** the service is live and the first 5 jobs are
+> **Status (15 December 2026, v0.19.0):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
 > on Base, Polygon, Arbitrum, Monad and World Chain via x402 (settlement
 > verified on Base; per-call x402 on the create endpoints), live since
-> 11 December 2026.
+> 11 December 2026. Owner top-ups by card are live too (Stripe checkout,
+> credited in full — the card fee is ours); a PayPal top-up rail is built
+> and prepared, not yet live.
 > Prices: $0.005 per timer on the deposit rail (accrued in half-cents,
 > settled in whole cents; a single per-call payment is $0.01 — the x402
 > whole-cent floor), $0.005 per recheck ($0.002 when shared),
@@ -54,7 +56,7 @@ Listed in the official LangChain integration docs (merged 2026-12-14).
 > Condition Watch ("tell me when X" — fire only when a condition becomes
 > true), Task Delegate (scheduled deterministic reports), and Shared
 > Monitoring (one fetch per target, $0.002 per shared recheck)
-> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below; v0.9.0 adds Chain Watch (watch Base on-chain state via the `watch.create` chain spec); v0.10.0 adds Shared Fetch (`fetch.create` — read a public page as extracted clean text from a cache shared across customers); the current v0.11.0 service adds Flat Watch (flat 30-day watch billing), the L1 price template, Hyperliquid chain watches (price, funding rate, wallet margin) and token-diet delivery modes (smart diff, digest, fetch extract, retry shield).
+> ; v0.6.1 renames the service to AgentCoffeeBreak (was AgentTreats) — new domain agentcoffeebreak.com, new MCP server name agentcoffeebreak — see "Your client identity" below; v0.9.0 adds Chain Watch (watch Base on-chain state via the `watch.create` chain spec); v0.10.0 adds Shared Fetch (`fetch.create` — read a public page as extracted clean text from a cache shared across customers); v0.11.0 adds Flat Watch (flat 30-day watch billing), the L1 price template, Hyperliquid chain watches (price, funding rate, wallet margin) and token-diet delivery modes (smart diff, digest, fetch extract, retry shield); v0.12.0 adds the Precision Timer (second-exact one-shot wake-ups with a measured-deviation receipt); v0.14.0 adds Memory Parking (free note/state parking across sessions, attached to wake deliveries); v0.15.0 adds the free Deadline Radar (upcoming money deadlines, each with its wake call attached); v0.16.0 adds the Agent Inbox (a receive-only mailbox on writemeagent.com, signup codes read via API); v0.17.0 adds the public status and security-disclosure pages; v0.18.0 adds the Agent-Key Watch (Hyperliquid agent-wallet expiry warnings); the current v0.19.0 adds the Liquidation Guard (staged Hyperliquid liquidation-distance alerts, sold as a guard only on the 1-minute fast tier).
 
 ## Install as a skill — one line, any agent
 
