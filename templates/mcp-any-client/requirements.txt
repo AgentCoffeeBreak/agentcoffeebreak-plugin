@@ -1,0 +1,11 @@
+# The REST and MCP paths of this template need NO third-party packages:
+# rest/rest.py is standard library only, and the MCP path is a config
+# snippet. The smoke tests are standard library only too.
+#
+# Only the AutoGen example's live agent run needs its framework:
+# autogen-agentchat>=0.4
+# (autogen/example.py imports it lazily, inside the wiring function —
+# the tool functions and the smoke test run without it.)
+#
+# The Mastra example is TypeScript: it needs @mastra/core and zod in
+# your Mastra project (see the header of mastra/example.ts).
