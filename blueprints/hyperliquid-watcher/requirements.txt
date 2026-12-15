@@ -1,0 +1,4 @@
+# AgentCoffeeBreak LangChain adapter (published on PyPI; this blueprint is
+# pinned to the version it was tested with). The adapter's client is
+# zero-dependency (stdlib only) — nothing else is required.
+langchain-agentcoffeebreak==0.1.3
