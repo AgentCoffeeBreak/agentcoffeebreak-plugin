@@ -1,8 +1,16 @@
-# Agent blueprints — copyable agents whose shopping step is AgentCoffeeBreak
+# Agent blueprints — copyable agents built on AgentCoffeeBreak
 
-Two complete, runnable example agents. Copy a folder, run it, adapt
-it. Both are standard-library Python (3.10+), both work offline
-against bundled fixtures (`--demo`), and both use the same pattern:
+Complete, runnable example agents. Copy a folder, run it, adapt it.
+This folder holds two families:
+
+- **Core-shelf blueprints** (waiting/watching): `base-price-watcher/`,
+  `competitor-news-monitor/`, `hyperliquid-watcher/` — agents that
+  delegate waiting and watching to AgentCoffeeBreak's core shelf.
+- **Shopping blueprints** (the affiliate track, added 2026-12-17):
+  `gift-assistant/` and `household-restock-agent/` — described
+  below. Both are standard-library Python (3.10+), both work offline
+  against bundled fixtures (`--demo`), and both use the same
+  pattern:
 
 ```
 a human's purchase task
