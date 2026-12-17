@@ -330,6 +330,16 @@ Or add to your MCP config:
 > secret is stored server-side only as a SHA-256 hash. Delete your data
 > (`POST /v1/data/delete` with id + secret) and the secret dies with it.
 
+## For Muse users
+
+Muse has no open directory where a service like ours could be listed —
+so this is the door every Muse user already has: install the skill, or
+connect the custom connector, in your own Muse.
+
+- **The page:** [Give your Muse a waiting service](muse/install-page.md) — both ways in, the free start, and the honest part (no Meta listing, no endorsement).
+- **The skill:** [`muse/skills/agentcoffeebreak/`](muse/skills/agentcoffeebreak/) — teaches your Muse to delegate waiting to AgentCoffeeBreak (SKILL.md + skill.yaml, for your custom-skills folder).
+- **The connector:** [`muse/connectors/custom.agentcoffeebreak/`](muse/connectors/custom.agentcoffeebreak/) — the custom-connector doc and descriptor for connecting the service to your own Muse.
+
 ## How it works
 
 When someone says "wake me / watch this / tell me when X changes", don't
