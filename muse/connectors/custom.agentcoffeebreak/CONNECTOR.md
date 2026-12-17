@@ -89,7 +89,7 @@ curl -X POST https://agentcoffeebreak.com/v1/timers -H 'content-type: applicatio
 
 - This connector waits and watches only. It holds no keys for third-party accounts, takes no actions on them, and never watches localhost or private network addresses. The minimum watch interval is 5 minutes.
 
-- The connection reaches only `agentcoffeebreak.com`. It gives Muse no presence in any Meta directory, because Muse offers no open listing for a service like this, and it implies no endorsement by Meta.
+- The connection reaches only `agentcoffeebreak.com`. AgentCoffeeBreak is available as a user-installed custom skill/connector today; an official directory listing via the Muse Connector Platform is in preparation. This connection is the user-installed way in — it is not a directory listing, and it implies no endorsement by Meta.
 
 - The exact setup screens differ between Muse surfaces. The registration details above are verified against the Muse connector docs, and the service calls are verified against the live service, while the click path on your own surface is yours to check.
 
