@@ -34,13 +34,13 @@ jobs per client are free**, no signup, no handshake — the first call
 creates the job and returns your client secret with the response.
 Listed in the official LangChain integration docs (merged 2026-12-14).
 
-> **Status (15 December 2026, v0.19.0):** the service is live and the first 5 jobs are
+> **Status (17 December 2026, v0.30.33):** the service is live and the first 5 jobs are
 > free, no wallet, no signup. Payments are LIVE — deposit billing in USDC
 > on Base, Polygon, Arbitrum, Monad and World Chain via x402 (settlement
 > verified on Base; per-call x402 on the create endpoints), live since
 > 11 December 2026. Owner top-ups by card are live too (Stripe checkout,
-> credited in full — the card fee is ours); a PayPal top-up rail is built
-> and prepared, not yet live.
+> credited in full — the card fee is ours); a PayPal top-up rail is live
+> too (since 16 December 2026).
 > Prices: $0.005 per timer on the deposit rail (accrued in half-cents,
 > settled in whole cents; a single per-call payment is $0.01 — the x402
 > whole-cent floor), $0.005 per recheck ($0.002 when shared),
