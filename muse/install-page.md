@@ -22,9 +22,9 @@ Both ways reach the same service, the same jobs and the same prices. Take the sk
 
 ## The honest part
 
-AgentCoffeeBreak is not listed in any official Meta directory, and Meta does not endorse it. Muse has no open listing where a service like ours could apply, so we do not pretend to be listed anywhere.
+AgentCoffeeBreak is available as a user-installed custom skill/connector today; an official directory listing via the Muse Connector Platform is in preparation. Until that listing exists, we do not claim one: nothing has been submitted, nothing is listed, and Meta does not endorse this package.
 
-What exists is the door every Muse user already has: install a skill, or connect a custom connector. That door is what this page uses. You install it yourself, in your own Muse, in a few minutes — and you can remove it just as fast. Nothing here runs inside Meta's catalogue, and nothing about your Muse changes beyond the skill or connector you added.
+What you can use today is the door every Muse user already has: install a skill, or connect a custom connector. That door is what this page uses. You install it yourself, in your own Muse, in a few minutes — and you can remove it just as fast. Nothing about your Muse changes beyond the skill or connector you added.
 
 ## Who runs it
 
