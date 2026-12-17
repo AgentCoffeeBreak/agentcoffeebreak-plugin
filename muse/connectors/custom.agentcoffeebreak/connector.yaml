@@ -1,0 +1,5 @@
+id: "custom.agentcoffeebreak"
+title: "AgentCoffeeBreak"
+description: "Use AgentCoffeeBreak through its registered API to delegate timers, watches, fetches and scheduled reports instead of polling."
+include_in_prompt: true
+require_auth: false
