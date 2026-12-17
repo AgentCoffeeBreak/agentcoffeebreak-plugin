@@ -1,0 +1,20 @@
+{
+  "name": "agentcoffeebreak",
+  "interface": {
+    "displayName": "AgentCoffeeBreak"
+  },
+  "plugins": [
+    {
+      "name": "agentcoffeebreak",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_FIRST_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
