@@ -1,0 +1,5 @@
+.acb-credentials.json
+.restock-state.json
+watchlist.json
+__pycache__/
+*.pyc
