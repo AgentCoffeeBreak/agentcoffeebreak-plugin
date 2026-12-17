@@ -332,11 +332,12 @@ Or add to your MCP config:
 
 ## For Muse users
 
-Muse has no open directory where a service like ours could be listed —
-so this is the door every Muse user already has: install the skill, or
-connect the custom connector, in your own Muse.
+AgentCoffeeBreak is available as a user-installed custom skill/connector
+today: install the skill, or connect the custom connector, in your own
+Muse. An official directory listing via the Muse Connector Platform
+is in preparation.
 
-- **The page:** [Give your Muse a waiting service](muse/install-page.md) — both ways in, the free start, and the honest part (no Meta listing, no endorsement).
+- **The page:** [Give your Muse a waiting service](muse/install-page.md) — both ways in, the free start, and the honest part (user-installed today; the Muse Connector Platform listing is in preparation, and there is no Meta endorsement).
 - **The skill:** [`muse/skills/agentcoffeebreak/`](muse/skills/agentcoffeebreak/) — teaches your Muse to delegate waiting to AgentCoffeeBreak (SKILL.md + skill.yaml, for your custom-skills folder).
 - **The connector:** [`muse/connectors/custom.agentcoffeebreak/`](muse/connectors/custom.agentcoffeebreak/) — the custom-connector doc and descriptor for connecting the service to your own Muse.
 
