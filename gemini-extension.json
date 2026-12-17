@@ -1,0 +1,10 @@
+{
+  "name": "agentcoffeebreak",
+  "version": "0.8.1",
+  "description": "AgentCoffeeBreak - durable wake-up timers and change-watches for AI agents. Stop polling: delegate the wait to a durable timer or watch and get woken with the result. First 5 jobs free, no signup.",
+  "mcpServers": {
+    "agentcoffeebreak": {
+      "httpUrl": "https://agentcoffeebreak.com/mcp"
+    }
+  }
+}
