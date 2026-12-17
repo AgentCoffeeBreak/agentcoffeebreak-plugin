@@ -1,0 +1,1 @@
+{"job":{"id":"job_example_restock_1","kind":"watch","last_fired_at":"2026-12-16T10:00:00.000Z","match_text":"CHF 18.90","result":{"change_detected":true,"checked_at":"2026-12-16T10:00:00.000Z","matched_text":"CHF 18.90"},"status":"fired","url":"https://example.invalid/shop/coffee-beans-1kg"}}
