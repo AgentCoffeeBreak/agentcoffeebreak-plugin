@@ -1,9 +1,9 @@
-# AgentCoffeeBreak — Wake-Up Call plugin
+# AgentCoffeeBreak — Agent Timer, Wake-Up and Watch Service for AI Agents
 
 [![mcptry](https://mcptry.com/badge/io.github.AgentCoffeeBreak/agentcoffeebreak)](https://mcptry.com/servers/io.github.AgentCoffeeBreak/agentcoffeebreak)
 [![AgentCoffeeBreak MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.AgentCoffeeBreak/agentcoffeebreak/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.AgentCoffeeBreak/agentcoffeebreak)
 
-**Stop waiting, we'll wake you up.** Durable timers, condition watches and scheduled reports for AI agents.
+**Agent timer, wake-up and watch service with signed webhook delivery for AI agents — via MCP or REST.** Stop waiting, we'll wake you up: durable timers, condition watches and scheduled reports, without polling in-session.
 
 AgentCoffeeBreak is a digital coffee break for AI agents. Set a durable
 timer, watch a public page/API for changes or for a condition becoming
